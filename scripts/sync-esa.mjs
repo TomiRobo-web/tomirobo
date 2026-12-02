@@ -249,7 +249,7 @@ function renderPost(post, body, category) {
     `esa_id: ${post.number}`,
   ];
   if (Number.isFinite(revision)) lines.push(`revision: ${revision}`);
-  if (post.created_by?.name) lines.push(`author: ${JSON.stringify(post.created_by.name)}`);
+  // 執筆者（esa の作成者名）は公開しない。実名が公開 repo とサイトに出るのを防ぐため
   lines.push('---', '');
   return `${lines.join('\n')}\n${body.trimEnd()}\n`;
 }
