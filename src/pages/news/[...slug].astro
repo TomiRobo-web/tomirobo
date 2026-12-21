@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedNews, displayDate, fiscalYear } from '../../lib';
+import { newsOgPath, NEWS_OG_SIZE } from '../../og/config';
 
 export async function getStaticPaths() {
   const posts = await getPublishedNews();
@@ -32,7 +33,7 @@ function excerpt(markdown: string, max = 120): string {
 }
 const description = excerpt(post.body ?? '') || `${post.data.title}｜TomiRobo 活動報告`;
 ---
-<BaseLayout title={post.data.title} description={description} ogType="article">
+<BaseLayout title={post.data.title} description={description} ogType="article" ogImage={newsOgPath(post.id)} ogImageSize={NEWS_OG_SIZE}>
   <article>
     <p class="tr-meta">
       <span class="tr-date">{displayDate(post)}</span>

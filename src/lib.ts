@@ -1,4 +1,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { fiscalYear } from './dates';
+
+// 日付と年度の表示は src/dates.ts にある（Node だけのテストからも使うため）。これまでどおり lib から読める
+export { fiscalYear, formatDate, displayDate } from './dates';
 
 export type News = CollectionEntry<'news'>;
 
@@ -28,15 +32,6 @@ export function collectTags(posts: NewsListItem[]): string[] {
   return [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) => a.localeCompare(b, 'ja'));
 }
 
-/** 記事の年度（4月始まり）。team_year があればそれを使う */
-export function fiscalYear(post: Pick<NewsListItem, 'data'>): number {
-  if (post.data.team_year) return post.data.team_year;
-  const d = post.data.date;
-  const y = Number(d.toLocaleDateString('en-US', { year: 'numeric', timeZone: 'Asia/Tokyo' }));
-  const m = Number(d.toLocaleDateString('en-US', { month: 'numeric', timeZone: 'Asia/Tokyo' }));
-  return m >= 4 ? y : y - 1;
-}
-
 /** 年度ごとにまとめる（新しい年度が先） */
 export function groupByFiscalYear(posts: NewsListItem[]): [number, NewsListItem[]][] {
   const map = new Map<number, NewsListItem[]>();
@@ -45,13 +40,4 @@ export function groupByFiscalYear(posts: NewsListItem[]): [number, NewsListItem[
     map.set(fy, [...(map.get(fy) ?? []), p]);
   }
   return [...map.entries()].sort((a, b) => b[0] - a[0]);
-}
-
-export function formatDate(d: Date): string {
-  return d.toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Tokyo' }).replaceAll('/', '.');
-}
-
-/** 一覧・記事ページで表示する日付。推定日付は「日付不明」とする */
-export function displayDate(post: Pick<NewsListItem, 'data'>): string {
-  return post.data.date_estimated ? '日付不明' : formatDate(post.data.date);
 }
