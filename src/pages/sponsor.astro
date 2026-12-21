@@ -1,41 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeading from '../components/PageHeading.astro';
+import page from '../data/pages/sponsor.json';
 // 本文は旧 Google Sites の Sponsor ページから移行（2026-11-15）。掲載順は旧サイトと同じ（五十音順）
-const sponsors = [
-  { name: 'Dassault Systèmes SolidWorks 様', logo: 'sponsor-solidworks.png' },
-  { name: 'SMC株式会社 様', logo: 'sponsor-smc.png' },
-  { name: 'STマイクロエレクトロニクス 様', logo: 'sponsor-st.png' },
-  { name: '有限会社沖商店 様', logo: 'sponsor-oki-shouten.png' },
-  { name: '北越商工株式会社 様', logo: 'sponsor-hokuetsu-shoko.png' },
-  { name: '北陽電機株式会社 様', logo: 'sponsor-hokuyo.png' },
-];
 ---
 <BaseLayout title="SPONSOR">
-  <PageHeading ja="協賛について" />
-  <p class="tr-lead">皆様のご支援が我々の活動の励みになります</p>
-  <p class="tr-actions"><a class="tr-button" href="#support">支援の方法を見る</a></p>
+  <PageHeading ja={page.heading.ja} />
+  <p class="tr-lead">{page.lead}</p>
+  <p class="tr-actions"><a class="tr-button" href="#support">{page.supportAction}</a></p>
 
   <div class="tr-section">
   <ul class="tr-logos">
-    {sponsors.map((s) => (
+    {page.sponsors.map((s) => (
       <li>
-        <img src={`/images/pages/${s.logo}`} alt={`${s.name.replace(/ 様$/, '')} のロゴ`} loading="lazy" />
+        <img src={s.logo} alt={`${s.name.replace(/ 様$/, '')} のロゴ`} loading="lazy" />
         <p>{s.name}</p>
       </li>
     ))}
   </ul>
-  <p>(五十音順)</p>
+  <p>{page.orderNote}</p>
   </div>
 
   {/* 仮置きの文（2026-12-22）。寄附の説明はあとで足す・差し替える */}
   <section id="support" class="tr-section tr-text">
-  <h2 class="tr-heading"><span class="tr-heading__ja">ご支援について</span></h2>
-  <p>ご寄附は、富山大学基金のページから受け付けています。クレジットカード、コンビニ、銀行振込などの方法があります。手続きの流れは、リンク先のページをご覧ください。</p>
-  <p>協賛のご相談は、公式メールアドレスまでご連絡ください。</p>
-  <p class="tr-actions">
-    <a class="tr-button" href="https://tomidaikikin.adm.u-toyama.ac.jp/howto/">富山大学基金の案内を見る</a>
-    <a class="tr-button" href="/contact/">お問い合わせ先を見る</a>
-  </p>
+    <h2 class="tr-heading"><span class="tr-heading__ja">{page.supportSection.ja}</span></h2>
+    {page.supportSection.paragraphs.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+    <p class="tr-actions">
+      {page.supportSection.actions.map((action) => (
+        <a class="tr-button" href={action.href}>{action.label}</a>
+      ))}
+    </p>
   </section>
 </BaseLayout>
