@@ -2,62 +2,79 @@
 // HOME。骨格は docs/designsystem/guidelines/PAGE_PATTERNS.md
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsList from '../components/NewsList.astro';
-import Gear from '../components/Gear.astro';
-import { getPublishedNews } from '../lib';
-const latest = (await getPublishedNews()).slice(0, 5);
-const teams = [
-  { en: 'Mechanical', ja: '設計班', text: '3DCADで機構を設計し、工作機械で「ロボット」というカタチにします。' },
-  { en: 'Electrical', ja: '電装班', text: '回路基板の設計・製作と配線で、機体と制御の橋渡しをします。' },
-  { en: 'Control', ja: '制御班', text: 'プログラムで機体を動かし、大会で勝てるロボットに仕上げます。' },
+import { getNewsList } from '../lib';
+const latest = (await getNewsList()).slice(0, 5);
+// ヒーローの写真（数秒ごとに切り替わる）。position は写真の見せたい位置
+const heroPhotos = [
+  { name: 'hero-robots', position: '75% 70%' },
+  { name: 'hero-robots-wall', position: '50% 60%' },
+  { name: 'hero-rescon-robots', position: '50% 60%' },
+  { name: 'hero-rescon-members', position: '50% 45%' },
 ];
 ---
-<BaseLayout title="HOME" wide onAi>
-  <section class="tr-hero">
-    <Gear class="tr-hero__gear" />
+<BaseLayout title="HOME" wide flush>
+  <section class="tr-hero tr-hero--photo">
+    {heroPhotos.map((photo, i) => (
+      <img
+        class="tr-hero__photo"
+        src={`/images/pages/${photo.name}-1200.jpg`}
+        srcset={`/images/pages/${photo.name}-1200.jpg 1200w, /images/pages/${photo.name}-2400.jpg 2400w`}
+        sizes="100vw"
+        alt=""
+        width="2400"
+        height="1600"
+        style={`object-position: ${photo.position}`}
+        data-active={i === 0 ? '' : undefined}
+        fetchpriority={i === 0 ? 'high' : undefined}
+        loading={i === 0 ? undefined : 'lazy'}
+      />
+    ))}
     <div class="tr-hero__inner">
       <div>
-        <span class="tr-hero__label">TOYAMA UNIV. ROBOCON PROJECT ／ SINCE 2010</span>
-        <h1 class="tr-hero__copy">想像超える<br />“創造”を</h1>
+        <h1 class="tr-hero__copy">想像超える<br /><span class="tr-hero__open">「</span>創造<span class="tr-hero__close">」</span>を</h1>
         <p class="tr-lead">富山大学ロボコンプロジェクト TomiRobo の公式サイトです。NHK学生ロボコンをはじめとする大会に向けて、設計・電装・制御の3つの班でロボットをつくっています。</p>
-        <p class="tr-actions">
-          <a class="tr-button tr-button--on-ai" href="/join/">メンバー募集を見る <span class="tr-button__arrow">→</span></a>
-          <a class="tr-button tr-button--ghost-on-ai" href="/news/">活動報告 <span class="tr-button__arrow">→</span></a>
-        </p>
       </div>
-      <img class="tr-hero__logo" src="/images/pages/tomirobo-logo.png" alt="TomiRobo のロゴ" width="385" height="400" />
     </div>
+    <a class="tr-hero__down" href="#intro" aria-label="続きを見る"><span class="tr-hero__arrow">↓</span></a>
   </section>
 
-  <div class="tr-container">
+  <div id="intro" class="tr-container">
     <section class="tr-section">
-      <h2 class="tr-heading"><span class="tr-heading__en">News</span><span class="tr-heading__ja">新着情報</span></h2>
-      <NewsList posts={latest} />
-      <p class="tr-actions"><a class="tr-button" href="/news/">NEWS 一覧へ <span class="tr-button__arrow">→</span></a></p>
+      <h2 class="tr-heading"><span class="tr-heading__ja">TomiRoboとは</span></h2>
+      <p class="tr-text">2010年に設立された、富山大学のロボコンプロジェクトです。NHK学生ロボコンへの出場を目標に、設計班・電装班・制御班に分かれて活動しています。</p>
+      <p class="tr-actions"><a class="tr-button" href="/about/">TomiRoboとは</a></p>
     </section>
 
     <section class="tr-section">
-      <h2 class="tr-heading"><span class="tr-heading__en">Teams</span><span class="tr-heading__ja">3つの班</span></h2>
-      <div class="tr-grid">
-        {teams.map((t) => (
-          <a class="tr-frame" href="/about/">
-            <Gear class="tr-frame__gear" />
-            <span class="tr-frame__label">{t.en}</span>
-            <h3 class="tr-frame__title">{t.ja}</h3>
-            <p class="tr-frame__text">{t.text}</p>
-          </a>
-        ))}
-      </div>
+      <h2 class="tr-heading"><span class="tr-heading__ja">メンバー募集</span></h2>
+      <p class="tr-text">新入部員大募集中！学部、学科、経験等は問いません。ロボットやモノづくりに少しでも興味がある方は、お気軽にご連絡ください。</p>
+      <p class="tr-actions"><a class="tr-button" href="/join/">メンバー募集を見る</a></p>
+    </section>
+
+    <section class="tr-section">
+      <h2 class="tr-heading"><span class="tr-heading__ja">協賛について</span></h2>
+      <p class="tr-text">皆様のご支援が我々の活動の励みになります。ご協賛いただいている企業様と、ご支援の方法を紹介しています。</p>
+      <p class="tr-actions"><a class="tr-button" href="/sponsor/">協賛企業と支援方法を見る</a></p>
+    </section>
+
+    <section class="tr-section">
+      <h2 class="tr-heading"><span class="tr-heading__ja">新着情報</span></h2>
+      <NewsList posts={latest} />
+      <p class="tr-actions"><a class="tr-button" href="/news/">活動報告の一覧を見る</a></p>
     </section>
   </div>
-
-  <section class="tr-band tr-band--ai">
-    <div class="tr-band__inner">
-      <h2 class="tr-heading"><span class="tr-heading__en">Sponsor / Contact</span><span class="tr-heading__ja">ご支援・お問い合わせ</span></h2>
-      <p>皆様のご支援が我々の活動の励みになります。イベントのご依頼や協賛のご相談は、公式メールアドレスまでご連絡ください。</p>
-      <p class="tr-actions">
-        <a class="tr-button" href="/sponsor/">協賛について <span class="tr-button__arrow">→</span></a>
-        <a class="tr-button" href="/contact/">お問い合わせ <span class="tr-button__arrow">→</span></a>
-      </p>
-    </div>
-  </section>
 </BaseLayout>
+
+<script>
+  // ヒーローの写真送り。6秒ごとに次へ。「動きを減らす」設定の端末では送らない。
+  const photos = [...document.querySelectorAll<HTMLImageElement>('.tr-hero__photo')];
+  if (photos.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let current = 0;
+    window.setInterval(() => {
+      photos[current].removeAttribute('data-active');
+      current = (current + 1) % photos.length;
+      photos[current].loading = 'eager';
+      photos[current].setAttribute('data-active', '');
+    }, 6000);
+  }
+</script>

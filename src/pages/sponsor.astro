@@ -12,9 +12,11 @@ const sponsors = [
 ];
 ---
 <BaseLayout title="SPONSOR">
-  <PageHeading en="Sponsor" ja="協賛について" />
+  <PageHeading ja="協賛について" />
   <p class="tr-lead">皆様のご支援が我々の活動の励みになります</p>
+  <p class="tr-actions"><a class="tr-button" href="#support">支援の方法を見る</a></p>
 
+  <div class="tr-section">
   <ul class="tr-logos">
     {sponsors.map((s) => (
       <li>
@@ -24,10 +26,16 @@ const sponsors = [
     ))}
   </ul>
   <p>(五十音順)</p>
+  </div>
 
-  <section class="tr-section tr-text">
-  <h2 class="tr-heading"><span class="tr-heading__en">Support</span><span class="tr-heading__ja">ご支援のお問い合わせ</span></h2>
-  <p>ご協賛・ご支援に関するご連絡は <a href="/contact/">CONTACT</a> の公式メールアドレスまでお願いいたします。</p>
-  <p class="tr-actions"><a class="tr-button tr-button--primary" href="/contact/">お問い合わせ先を見る <span class="tr-button__arrow">→</span></a></p>
+  {/* 仮置きの文（2026-12-22）。寄附の説明はあとで足す・差し替える */}
+  <section id="support" class="tr-section tr-text">
+  <h2 class="tr-heading"><span class="tr-heading__ja">ご支援について</span></h2>
+  <p>ご寄附は、富山大学基金のページから受け付けています。クレジットカード、コンビニ、銀行振込などの方法があります。手続きの流れは、リンク先のページをご覧ください。</p>
+  <p>協賛のご相談は、公式メールアドレスまでご連絡ください。</p>
+  <p class="tr-actions">
+    <a class="tr-button" href="https://tomidaikikin.adm.u-toyama.ac.jp/howto/">富山大学基金の案内を見る</a>
+    <a class="tr-button" href="/contact/">お問い合わせ先を見る</a>
+  </p>
   </section>
 </BaseLayout>

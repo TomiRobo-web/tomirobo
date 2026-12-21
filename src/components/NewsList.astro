@@ -1,9 +1,10 @@
 ---
 // 日付つきの記事一覧（docs/designsystem/components/NewsItem）
-import { displayDate, groupByFiscalYear, type News } from '../lib';
-interface Props { posts: News[]; groupByYear?: boolean }
+import ExternalIcon from './ExternalIcon.astro';
+import { displayDate, groupByFiscalYear, type NewsListItem } from '../lib';
+interface Props { posts: NewsListItem[]; groupByYear?: boolean }
 const { posts, groupByYear = false } = Astro.props;
-const groups = groupByYear ? groupByFiscalYear(posts) : [[0, posts] as [number, News[]]];
+const groups = groupByYear ? groupByFiscalYear(posts) : [[0, posts] as [number, NewsListItem[]]];
 ---
 {posts.length === 0 ? (
   <p>記事はまだありません。</p>
@@ -21,7 +22,11 @@ const groups = groupByYear ? groupByFiscalYear(posts) : [[0, posts] as [number, 
             ) : (
               <time class="tr-news__date" datetime={post.data.date.toISOString().slice(0, 10)}>{displayDate(post)}</time>
             )}
-            <a class="tr-news__title" href={`/news/${post.id}/`}>{post.data.title}</a>
+            {post.external ? (
+              <a class="tr-news__title" href={post.href} target="_blank" rel="noopener">{post.data.title}<ExternalIcon /></a>
+            ) : (
+              <a class="tr-news__title" href={post.href}>{post.data.title}</a>
+            )}
             {post.data.tags.length > 0 && (
               <ul class="tr-tags tr-news__meta">
                 {post.data.tags.map((tag) => <li><span class="tr-tag">{tag}</span></li>)}

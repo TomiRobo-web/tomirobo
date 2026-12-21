@@ -1,19 +1,22 @@
 # ページの骨格（PAGE_PATTERNS）
 
-全ページ共通：SiteHeader → `main`（`tr-container`）→ フッター（`tr-footer`）。ページの題は SectionHeading（`tr-heading--page`）で「英字ラベル＋日本語」。
+全ページ共通：SiteHeader → `main`（`tr-container`）→ フッター（`tr-footer`。全ページへのリンク `tr-footer__nav` を置く）。ページの題は SectionHeading（`tr-heading--page`）で日本語の見出しだけ。見出しやカードの上に飾りの英字ラベルは置かない（英字はヘッダーメニューと HOME ヒーローの帯ラベルだけ）。
 
 ## HOME ／ トップ
 
-1. ヒーロー（`tr-hero`）：濃い藍の全面。ヘッダーも同じ藍（`tr-header--on-ai`）。白い枠の英字ラベル＋`display` のコピー＋`lead`＋白いボタン（JOIN へ）と白枠のボタン（NEWS へ）。背景に大きな歯車、右に白い板に載せたロゴ（写真が手に入ったら写真に替える）。
-2. 新着情報：SectionHeading（NEWS／新着情報）＋ NewsItem 5件＋ Button（NEWS 一覧へ）。
-3. 3つの班：FrameCard（太枠＋歯車）を3つ並べた1組。
-4. 藍の帯（`tr-band--ai`、このページ唯一）：協賛・お問い合わせへの誘導文＋ Button。
+各ページのおおまかな内容を紹介し、そのページへ送る。
+
+1. ヒーロー（`tr-hero--photo`）：写真の上に濃い藍を重ね、`display` のコピー＋`lead`。ボタンは置かない。写真は自動で切り替わり、送りボタンは付けない。下端の中央に、続きへ移動する「↓」（`tr-hero__down`）を置く。ヘッダーと合わせて最初の画面いっぱいの高さにする。
+2. TomiRoboとは：短い紹介文＋ Button（ABOUT へ）。
+3. メンバー募集：短い紹介文＋ Button（JOIN へ）。
+4. 協賛について：短い紹介文＋ Button（SPONSOR へ）。
+5. 新着情報：NewsItem 5件＋ Button（活動報告の一覧を見る）。
 
 ## ABOUT ／ TomiRoboとは
 
 1. 題＋ `lead`（どんな団体か）。
 2. 沿革の文章（`tr-text`）。ロゴを右に小さく。
-3. 3つの班：SectionHeading（TEAMS／3つの班）＋ FrameCard 3つ（英字ラベルは MECHANICAL / ELECTRICAL / CONTROL）。
+3. 3つの班：SectionHeading（3つの班）＋ FrameCard 3つ（題は日本語の班名だけ）。
 4. 大会の記録へのリンク（NEWS の「大会」タグ）。
 
 ## NEWS ／ 活動報告（一覧）
@@ -26,31 +29,30 @@
 
 1. 日付（`date`）・年度・執筆者 → 題（h1）→ Tag。
 2. 本文は Prose。写真は本文の幅いっぱい、細い線の枠。
-3. 末尾に Button（NEWS 一覧へ）。
+3. 末尾に Button（活動報告の一覧を見る）。
 - esa から取り込んだ記事（HTML）も同じ Prose の中に入れる。記事ごとに見た目を変えない。
 
 ## JOIN ／ メンバー募集
 
 1. 題＋元気な `lead`（「新入部員大募集中！」）。
 2. 募集の説明（`tr-text`）＋募集ポスター。
-3. 主ボタン1つ（CONTACT へ）。
+3. Button 1つ（CONTACT へ）。
 4. 班の紹介（ABOUT へ）と活動の様子（NEWS へ）へのリンク。
 
 ## SPONSOR ／ 協賛について
 
-1. 題＋お礼の `lead`。
+1. 題＋お礼の `lead` ＋ Button（同じページの下にある「ご支援について」へ移動）。
 2. 協賛企業のロゴの格子（白地、細い線の枠、五十音順、ロゴの色は変えない・大きさをそろえる）。
-3. 協賛のお願いの文＋ Button（CONTACT へ）。
+3. ご支援について（`id="support"`）：寄附の説明＋ふつうの Button 2つ（富山大学基金へ、CONTACT へ）。
 
 ## CONTACT ／ お問い合わせ
 
 1. 題。
-2. 連絡先の一覧（メール・X・Instagram）。名前、ひとこと、文字のリンク。各社のロゴは置かない。
+2. 連絡先の一覧（メール・X・Instagram・Qiita）。名前、ひとこと、文字のリンク。各社のロゴは置かない。
 3. 活動場所：住所（`address`）＋キャンパスの地図＋ Google マップ。
 
 ## やらないこと
 
-- 白い地に主ボタンを2つ以上置く。
 - HOME のヒーローとフッター以外を藍の全面にする。
 - 藍の帯を2か所以上に置く。
 - ページごとに違うヘッダー・フッター・見出しの形を作る。

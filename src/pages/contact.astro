@@ -27,13 +27,19 @@ const links = [
     label: '@tomirobo_project',
     note: '渉外・広報的なお知らせを主に学生向けに発信しています！',
   },
+  {
+    name: '公式 Qiita アカウント',
+    href: 'https://qiita.com/TomiRoboProject',
+    label: '@TomiRoboProject',
+    note: 'ロボットづくりで得た技術や知識を記事にして発信しています！',
+  },
 ];
 ---
 <BaseLayout title="CONTACT">
-  <PageHeading en="Contact" ja="お問い合わせ" />
+  <PageHeading ja="お問い合わせ" />
 
   <section class="tr-section tr-text">
-    <h2 class="tr-heading"><span class="tr-heading__en">Links</span><span class="tr-heading__ja">公式リンク / SNS</span></h2>
+    <h2 class="tr-heading"><span class="tr-heading__ja">公式リンク / SNS</span></h2>
     <ul class="tr-contacts">
       {links.map((l) => (
         <li>
@@ -46,7 +52,7 @@ const links = [
   </section>
 
   <section class="tr-section tr-text">
-    <h2 class="tr-heading"><span class="tr-heading__en">Access</span><span class="tr-heading__ja">活動場所 / アクセス</span></h2>
+    <h2 class="tr-heading"><span class="tr-heading__ja">活動場所 / アクセス</span></h2>
     <address class="tr-address">
       〒930-8555<br />
       富山県富山市五福3190<br />

@@ -1,0 +1,26 @@
+# 1日1回サイトを作り直し、Qiita の新しい記事を NEWS に反映する。
+# 必要な設定: Cloudflare の Deploy Hook（ブランチは main）の URL を、
+# GitHub の Settings → Secrets and variables → Actions に CLOUDFLARE_DEPLOY_HOOK として登録する。
+name: 毎日の作り直し
+
+on:
+  schedule:
+    - cron: '0 21 * * *' # 日本時間 6:00
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Cloudflare にビルドを頼む
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::notice::CLOUDFLARE_DEPLOY_HOOK が未設定のためスキップしました"
+            exit 0
+          fi
+          curl --fail --silent --show-error --output /dev/null --retry 3 --request POST "$DEPLOY_HOOK"

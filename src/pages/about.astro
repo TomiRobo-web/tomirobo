@@ -5,11 +5,11 @@ import Gear from '../components/Gear.astro';
 // 本文は旧 Google Sites の Project ページから移行（2026-11-15）
 ---
 <BaseLayout title="ABOUT">
-  <PageHeading en="About" ja="TomiRoboとは" />
+  <PageHeading ja="TomiRoboとは" />
 
   <section class="tr-section tr-text">
-    <h2 class="tr-heading"><span class="tr-heading__en">History</span><span class="tr-heading__ja">富山大学ロボコンプロジェクト</span></h2>
-    <img class="tr-float-logo" src="/images/pages/tomirobo-logo.png" alt="TomiRobo のロゴ" width="192" height="200" />
+    <h2 class="tr-heading"><span class="tr-heading__ja">富山大学ロボコンプロジェクト</span></h2>
+    <img class="tr-float-logo" src="/images/pages/tomirobo-logo.svg" alt="TomiRobo のロゴ" width="140" height="160" />
     <p>
       富山大学工学部における創造工学センターの竣工に伴い、学生の学習意欲の向上と創造性の育成を目的として、同センター運営委員会に「プロジェクト教育部門」が設置されました。
       この新規プロジェクトの一環として、2010年（平成22年度）に設立されたのが「富山大学ロボコンプロジェクト」です。
@@ -24,13 +24,12 @@ import Gear from '../components/Gear.astro';
   </section>
 
   <section class="tr-section">
-    <h2 class="tr-heading"><span class="tr-heading__en">Teams</span><span class="tr-heading__ja">3つの班</span></h2>
+    <h2 class="tr-heading"><span class="tr-heading__ja">3つの班</span></h2>
     <p>基本的に「設計班」「電装班」「制御班」に分かれて活動しています。</p>
     <div class="tr-grid">
 
       <div class="tr-frame">
         <Gear class="tr-frame__gear" />
-        <span class="tr-frame__label">Mechanical</span>
         <h3 class="tr-frame__title">設計班</h3>
         <p class="tr-frame__text">
       3DCADソフトを用いてロボットの機構設計を行っています。
@@ -41,7 +40,6 @@ import Gear from '../components/Gear.astro';
 
       <div class="tr-frame">
         <Gear class="tr-frame__gear" />
-        <span class="tr-frame__label">Electrical</span>
         <h3 class="tr-frame__title">電装班</h3>
         <p class="tr-frame__text">
       回路基板の制作やその配線作業を行っています。
@@ -52,7 +50,6 @@ import Gear from '../components/Gear.astro';
 
       <div class="tr-frame">
         <Gear class="tr-frame__gear" />
-        <span class="tr-frame__label">Control</span>
         <h3 class="tr-frame__title">制御班</h3>
         <p class="tr-frame__text">
       様々な開発環境でC言語やPythonなどを用いてプログラムを組むことで、ロボットの動作制御を行っています。
@@ -63,5 +60,5 @@ import Gear from '../components/Gear.astro';
     </div>
   </section>
 
-  <p class="tr-actions"><a class="tr-button tr-button--primary" href="/join/">メンバー募集について <span class="tr-button__arrow">→</span></a></p>
+  <p class="tr-actions"><a class="tr-button" href="/join/">メンバー募集を見る</a></p>
 </BaseLayout>

@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { qiitaLoader } from './qiita';
 
 // NEWS（活動報告・技術ブログ・大会報告をすべてここにまとめる）
 // - 手書きの記事: src/content/news/*.md
@@ -28,4 +29,15 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { news };
+// 公式 Qiita の記事。一覧に混ぜて出し、題を押すと Qiita が開く（src/qiita.ts）
+const qiita = defineCollection({
+  loader: qiitaLoader(),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    url: z.string().url(),
+    tags: z.array(z.string()).default(['技術ブログ']),
+  }),
+});
+
+export const collections = { news, qiita };
