@@ -10,6 +10,7 @@
   --ai: #466d7f;
   --ai-deep: #2f4c5a;
   --ai-mid: #3d6273;
+  --toyama-gray: #587d8f;
   --ai-tint: #e4eff4;
   --ai-light: #b9d3de;
   --on-ink: #ffffff;
@@ -29,7 +30,18 @@
   --content-max: 1040px;
   --text-max: 720px;
   --bp-wide: 768px;
-  --font-display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
-  --font-sans: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --motion-hover-in: 120ms;
+  --motion-hover-out: 200ms;
+  --motion-press: 80ms;
+  --motion-release: 150ms;
+  --motion-press-scale: 0.97;
+  --motion-enter: 250ms;
+  --motion-exit: 150ms;
+  --motion-shift: 4px;
+  --motion-turn: 90deg;
+  --motion-rise: 8px;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: "Chakra Petch", "M PLUS 1", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }

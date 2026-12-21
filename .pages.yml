@@ -72,10 +72,6 @@ content:
         label: ヒーロー
         type: object
         fields:
-          - name: label
-            label: 上部ラベル
-            type: string
-            required: true
           - name: copyLines
             label: キャッチコピー（行ごと）
             type: string
@@ -85,60 +81,34 @@ content:
             label: リード文
             type: text
             required: true
-          - name: primaryAction
-            label: 主ボタン
-            type: object
-            fields:
-              - name: label
-                label: ボタン文言
-                type: string
-                required: true
-              - name: href
-                label: リンク先 URL
-                type: string
-                required: true
-          - name: secondaryAction
-            label: 副ボタン
-            type: object
-            fields:
-              - name: label
-                label: ボタン文言
-                type: string
-                required: true
-              - name: href
-                label: リンク先 URL
-                type: string
-                required: true
-          - name: logo
-            label: ロゴ画像
-            type: object
-            fields:
-              - name: src
-                label: 画像ファイル
-                type: image
-                required: true
-                options:
-                  media: pages_images
-              - name: alt
-                label: 代替テキスト（alt）
-                type: string
-                required: true
-              - name: width
-                label: 幅（px）
-                type: number
-                required: true
-              - name: height
-                label: 高さ（px）
-                type: number
-                required: true
+      - name: sections
+        label: 各ページの紹介（上から順に表示）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{ja}'
+        fields:
+          - name: ja
+            label: 見出し
+            type: string
+            required: true
+          - name: text
+            label: 紹介文
+            type: text
+            required: true
+          - name: label
+            label: ボタン文言
+            type: string
+            required: true
+          - name: href
+            label: リンク先 URL
+            type: string
+            required: true
       - name: newsSection
         label: 新着情報セクション
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
             label: 日本語見出し
             type: string
@@ -151,74 +121,6 @@ content:
             label: 一覧ボタン URL
             type: string
             required: true
-      - name: teamsSection
-        label: 3つの班セクション
-        type: object
-        fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
-          - name: ja
-            label: 日本語見出し
-            type: string
-            required: true
-          - name: teams
-            label: 班一覧
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{ja}（{en}）'
-            fields:
-              - name: en
-                label: 英字ラベル
-                type: string
-                required: true
-              - name: ja
-                label: 班名
-                type: string
-                required: true
-              - name: text
-                label: 説明文
-                type: text
-                required: true
-              - name: href
-                label: リンク先 URL
-                type: string
-                required: true
-      - name: band
-        label: 下部の強調帯（ご支援・お問い合わせ）
-        type: object
-        fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
-          - name: ja
-            label: 日本語見出し
-            type: string
-            required: true
-          - name: text
-            label: 本文
-            type: text
-            required: true
-          - name: actions
-            label: ボタン一覧
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{label}'
-            fields:
-              - name: label
-                label: ボタン文言
-                type: string
-                required: true
-              - name: href
-                label: リンク先 URL
-                type: string
-                required: true
 
   - name: page_about
     label: 固定ページ：ABOUT
@@ -230,10 +132,6 @@ content:
         label: ページ見出し
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
             label: 日本語見出し
             type: string
@@ -242,10 +140,6 @@ content:
         label: 沿革セクション
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
             label: 日本語見出し
             type: string
@@ -301,10 +195,6 @@ content:
         label: 3つの班セクション
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
             label: 日本語見出し
             type: string
@@ -319,12 +209,8 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: '{ja}（{en}）'
+                summary: '{ja}'
             fields:
-              - name: en
-                label: 英字ラベル
-                type: string
-                required: true
               - name: ja
                 label: 班名
                 type: string
@@ -356,10 +242,6 @@ content:
         label: ページ見出し
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
             label: 日本語見出し
             type: string
@@ -385,92 +267,6 @@ content:
             label: リンク先 URL
             type: string
             required: true
-      - name: poster
-        label: 募集ポスター画像
-        type: object
-        fields:
-          - name: src
-            label: 画像ファイル
-            type: image
-            required: true
-            options:
-              media: pages_images
-          - name: alt
-            label: 代替テキスト（alt）
-            type: string
-            required: true
-          - name: width
-            label: 幅（px）
-            type: number
-            required: true
-          - name: height
-            label: 高さ（px）
-            type: number
-            required: true
-      - name: activitySection
-        label: 活動内容セクション
-        type: object
-        fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
-          - name: ja
-            label: 日本語見出し
-            type: string
-            required: true
-          - name: before
-            label: 最初の文言
-            type: string
-            required: false
-          - name: aboutLabel
-            label: ABOUT リンク文言
-            type: string
-            required: true
-          - name: aboutHref
-            label: ABOUT リンク先 URL
-            type: string
-            required: true
-          - name: middle
-            label: リンク間の文言
-            type: string
-            required: false
-          - name: newsLabel
-            label: NEWS リンク文言
-            type: string
-            required: true
-          - name: newsHref
-            label: NEWS リンク先 URL
-            type: string
-            required: true
-          - name: after
-            label: 末尾の文言
-            type: string
-            required: false
-      - name: contactSection
-        label: 連絡先・活動場所セクション
-        type: object
-        fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
-          - name: ja
-            label: 日本語見出し
-            type: string
-            required: true
-          - name: linkLabel
-            label: リンク文言
-            type: string
-            required: true
-          - name: href
-            label: リンク先 URL
-            type: string
-            required: true
-          - name: after
-            label: リンク後の文言
-            type: string
-            required: false
 
   - name: page_sponsor
     label: 固定ページ：SPONSOR
@@ -482,16 +278,16 @@ content:
         label: ページ見出し
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
             label: 日本語見出し
             type: string
             required: true
       - name: lead
         label: リード文
+        type: string
+        required: true
+      - name: supportAction
+        label: 上部ボタンの文言（同じページの「ご支援について」へ移動）
         type: string
         required: true
       - name: sponsors
@@ -517,41 +313,34 @@ content:
         type: string
         required: true
       - name: supportSection
-        label: ご支援のお問い合わせセクション
+        label: ご支援についてセクション
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
-            label: 日本語見出し
+            label: 見出し
             type: string
             required: true
-          - name: before
-            label: リンク前の文言
-            type: string
-            required: false
-          - name: linkLabel
-            label: リンク文言
-            type: string
+          - name: paragraphs
+            label: 本文段落
+            type: text
+            list: true
             required: true
-          - name: linkHref
-            label: リンク先 URL
-            type: string
-            required: true
-          - name: after
-            label: リンク後の文言
-            type: string
-            required: false
-          - name: actionLabel
-            label: ボタン文言
-            type: string
-            required: true
-          - name: actionHref
-            label: ボタン URL
-            type: string
-            required: true
+          - name: actions
+            label: ボタン一覧
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            fields:
+              - name: label
+                label: ボタン文言
+                type: string
+                required: true
+              - name: href
+                label: リンク先 URL
+                type: string
+                required: true
 
   - name: page_contact
     label: 固定ページ：CONTACT
@@ -563,10 +352,6 @@ content:
         label: ページ見出し
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
             label: 日本語見出し
             type: string
@@ -575,10 +360,6 @@ content:
         label: 公式リンクセクション見出し
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
             label: 日本語見出し
             type: string
@@ -615,10 +396,6 @@ content:
         label: アクセスセクション見出し
         type: object
         fields:
-          - name: en
-            label: 英字見出し
-            type: string
-            required: true
           - name: ja
             label: 日本語見出し
             type: string

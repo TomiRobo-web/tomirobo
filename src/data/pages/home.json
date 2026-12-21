@@ -1,69 +1,34 @@
 {
   "hero": {
-    "label": "TOYAMA UNIV. ROBOCON PROJECT ／ SINCE 2010",
     "copyLines": [
       "想像超える",
-      "“創造”を"
+      "「創造」を"
     ],
-    "lead": "富山大学ロボコンプロジェクト TomiRobo の公式サイトです。NHK学生ロボコンをはじめとする大会に向けて、設計・電装・制御の3つの班でロボットをつくっています。",
-    "primaryAction": {
+    "lead": "富山大学ロボコンプロジェクト TomiRobo の公式サイトです。NHK学生ロボコンをはじめとする大会に向けて、設計・電装・制御の3つの班でロボットをつくっています。"
+  },
+  "sections": [
+    {
+      "ja": "TomiRoboとは",
+      "text": "2010年に設立された、富山大学のロボコンプロジェクトです。NHK学生ロボコンへの出場を目標に、設計班・電装班・制御班に分かれて活動しています。",
+      "label": "TomiRoboとは",
+      "href": "/about/"
+    },
+    {
+      "ja": "メンバー募集",
+      "text": "新入部員大募集中！学部、学科、経験等は問いません。ロボットやモノづくりに少しでも興味がある方は、お気軽にご連絡ください。",
       "label": "メンバー募集を見る",
       "href": "/join/"
     },
-    "secondaryAction": {
-      "label": "活動報告",
-      "href": "/news/"
-    },
-    "logo": {
-      "src": "/images/pages/tomirobo-logo.png",
-      "alt": "TomiRobo のロゴ",
-      "width": 385,
-      "height": 400
+    {
+      "ja": "協賛について",
+      "text": "皆様のご支援が我々の活動の励みになります。ご協賛いただいている企業様と、ご支援の方法を紹介しています。",
+      "label": "協賛企業と支援方法を見る",
+      "href": "/sponsor/"
     }
-  },
+  ],
   "newsSection": {
-    "en": "News",
     "ja": "新着情報",
-    "moreLabel": "NEWS 一覧へ",
+    "moreLabel": "活動報告の一覧を見る",
     "moreHref": "/news/"
-  },
-  "teamsSection": {
-    "en": "Teams",
-    "ja": "3つの班",
-    "teams": [
-      {
-        "en": "Mechanical",
-        "ja": "設計班",
-        "text": "3DCADで機構を設計し、工作機械で「ロボット」というカタチにします。",
-        "href": "/about/"
-      },
-      {
-        "en": "Electrical",
-        "ja": "電装班",
-        "text": "回路基板の設計・製作と配線で、機体と制御の橋渡しをします。",
-        "href": "/about/"
-      },
-      {
-        "en": "Control",
-        "ja": "制御班",
-        "text": "プログラムで機体を動かし、大会で勝てるロボットに仕上げます。",
-        "href": "/about/"
-      }
-    ]
-  },
-  "band": {
-    "en": "Sponsor / Contact",
-    "ja": "ご支援・お問い合わせ",
-    "text": "皆様のご支援が我々の活動の励みになります。イベントのご依頼や協賛のご相談は、公式メールアドレスまでご連絡ください。",
-    "actions": [
-      {
-        "label": "協賛について",
-        "href": "/sponsor/"
-      },
-      {
-        "label": "お問い合わせ",
-        "href": "/contact/"
-      }
-    ]
   }
 }

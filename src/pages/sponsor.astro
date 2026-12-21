@@ -5,9 +5,11 @@ import page from '../data/pages/sponsor.json';
 // 本文は旧 Google Sites の Sponsor ページから移行（2026-11-15）。掲載順は旧サイトと同じ（五十音順）
 ---
 <BaseLayout title="SPONSOR">
-  <PageHeading en={page.heading.en} ja={page.heading.ja} />
+  <PageHeading ja={page.heading.ja} />
   <p class="tr-lead">{page.lead}</p>
+  <p class="tr-actions"><a class="tr-button" href="#support">{page.supportAction}</a></p>
 
+  <div class="tr-section">
   <ul class="tr-logos">
     {page.sponsors.map((s) => (
       <li>
@@ -17,10 +19,18 @@ import page from '../data/pages/sponsor.json';
     ))}
   </ul>
   <p>{page.orderNote}</p>
+  </div>
 
-  <section class="tr-section tr-text">
-    <h2 class="tr-heading"><span class="tr-heading__en">{page.supportSection.en}</span><span class="tr-heading__ja">{page.supportSection.ja}</span></h2>
-    <p>{page.supportSection.before}<a href={page.supportSection.linkHref}>{page.supportSection.linkLabel}</a>{page.supportSection.after}</p>
-    <p class="tr-actions"><a class="tr-button tr-button--primary" href={page.supportSection.actionHref}>{page.supportSection.actionLabel} <span class="tr-button__arrow">→</span></a></p>
+  {/* 仮置きの文（2026-12-22）。寄附の説明はあとで足す・差し替える */}
+  <section id="support" class="tr-section tr-text">
+    <h2 class="tr-heading"><span class="tr-heading__ja">{page.supportSection.ja}</span></h2>
+    {page.supportSection.paragraphs.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+    <p class="tr-actions">
+      {page.supportSection.actions.map((action) => (
+        <a class="tr-button" href={action.href}>{action.label}</a>
+      ))}
+    </p>
   </section>
 </BaseLayout>

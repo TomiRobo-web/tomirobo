@@ -1,10 +1,8 @@
 {
   "heading": {
-    "en": "Contact",
     "ja": "お問い合わせ"
   },
   "linksSection": {
-    "en": "Links",
     "ja": "公式リンク / SNS"
   },
   "links": [
@@ -31,11 +29,16 @@
       "href": "https://www.instagram.com/tomirobo_project/",
       "label": "@tomirobo_project",
       "note": "渉外・広報的なお知らせを主に学生向けに発信しています！"
+    },
+    {
+      "name": "公式 Qiita アカウント",
+      "href": "https://qiita.com/TomiRoboProject",
+      "label": "@TomiRoboProject",
+      "note": "ロボットづくりで得た技術や知識を記事にして発信しています！"
     }
   ],
   "recruitNote": "新規部員も募集中！メールはもちろん、各種SNSのDMでも受け付けています！まずは気軽に連絡してください！",
   "accessSection": {
-    "en": "Access",
     "ja": "活動場所 / アクセス"
   },
   "addressLines": [

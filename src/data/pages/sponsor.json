@@ -1,9 +1,9 @@
 {
   "heading": {
-    "en": "Sponsor",
     "ja": "協賛について"
   },
   "lead": "皆様のご支援が我々の活動の励みになります",
+  "supportAction": "支援の方法を見る",
   "sponsors": [
     {
       "name": "Dassault Systèmes SolidWorks 様",
@@ -32,13 +32,20 @@
   ],
   "orderNote": "(五十音順)",
   "supportSection": {
-    "en": "Support",
-    "ja": "ご支援のお問い合わせ",
-    "before": "ご協賛・ご支援に関するご連絡は ",
-    "linkLabel": "CONTACT",
-    "linkHref": "/contact/",
-    "after": " の公式メールアドレスまでお願いいたします。",
-    "actionLabel": "お問い合わせ先を見る",
-    "actionHref": "/contact/"
+    "ja": "ご支援について",
+    "paragraphs": [
+      "ご寄附は、富山大学基金のページから受け付けています。クレジットカード、コンビニ、銀行振込などの方法があります。手続きの流れは、リンク先のページをご覧ください。",
+      "協賛のご相談は、公式メールアドレスまでご連絡ください。"
+    ],
+    "actions": [
+      {
+        "label": "富山大学基金の案内を見る",
+        "href": "https://tomidaikikin.adm.u-toyama.ac.jp/howto/"
+      },
+      {
+        "label": "お問い合わせ先を見る",
+        "href": "/contact/"
+      }
+    ]
   }
 }

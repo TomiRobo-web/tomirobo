@@ -2,59 +2,70 @@
 // HOME。骨格は docs/designsystem/guidelines/PAGE_PATTERNS.md
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsList from '../components/NewsList.astro';
-import Gear from '../components/Gear.astro';
-import { getPublishedNews } from '../lib';
+import { getNewsList } from '../lib';
 import page from '../data/pages/home.json';
-const latest = (await getPublishedNews()).slice(0, 5);
+const latest = (await getNewsList()).slice(0, 5);
+// ヒーローの写真（数秒ごとに切り替わる）。position は写真の見せたい位置
+const heroPhotos = [
+  { name: 'hero-robots', position: '75% 70%' },
+  { name: 'hero-robots-wall', position: '50% 60%' },
+  { name: 'hero-rescon-robots', position: '50% 60%' },
+  { name: 'hero-rescon-members', position: '50% 45%' },
+];
 ---
-<BaseLayout title="HOME" wide onAi>
-  <section class="tr-hero">
-    <Gear class="tr-hero__gear" />
+<BaseLayout title="HOME" wide flush>
+  <section class="tr-hero tr-hero--photo">
+    {heroPhotos.map((photo, i) => (
+      <img
+        class="tr-hero__photo"
+        src={`/images/pages/${photo.name}-1200.jpg`}
+        srcset={`/images/pages/${photo.name}-1200.jpg 1200w, /images/pages/${photo.name}-2400.jpg 2400w`}
+        sizes="100vw"
+        alt=""
+        width="2400"
+        height="1600"
+        style={`object-position: ${photo.position}`}
+        data-active={i === 0 ? '' : undefined}
+        fetchpriority={i === 0 ? 'high' : undefined}
+        loading={i === 0 ? undefined : 'lazy'}
+      />
+    ))}
     <div class="tr-hero__inner">
       <div>
-        <span class="tr-hero__label">{page.hero.label}</span>
-        <h1 class="tr-hero__copy">{page.hero.copyLines.map((line, i) => (<>{i > 0 && <br />}{line}</>))}</h1>
+        <h1 class="tr-hero__copy">{page.hero.copyLines.map((line, i) => (<>{i > 0 && <br />}{line.split(/([「」])/).map((part) => part === '「' ? <span class="tr-hero__open">「</span> : part === '」' ? <span class="tr-hero__close">」</span> : part)}</>))}</h1>
         <p class="tr-lead">{page.hero.lead}</p>
-        <p class="tr-actions">
-          <a class="tr-button tr-button--on-ai" href={page.hero.primaryAction.href}>{page.hero.primaryAction.label} <span class="tr-button__arrow">→</span></a>
-          <a class="tr-button tr-button--ghost-on-ai" href={page.hero.secondaryAction.href}>{page.hero.secondaryAction.label} <span class="tr-button__arrow">→</span></a>
-        </p>
       </div>
-      <img class="tr-hero__logo" src={page.hero.logo.src} alt={page.hero.logo.alt} width={page.hero.logo.width} height={page.hero.logo.height} />
     </div>
+    <a class="tr-hero__down" href="#intro" aria-label="続きを見る"><span class="tr-hero__arrow">↓</span></a>
   </section>
 
-  <div class="tr-container">
-    <section class="tr-section">
-      <h2 class="tr-heading"><span class="tr-heading__en">{page.newsSection.en}</span><span class="tr-heading__ja">{page.newsSection.ja}</span></h2>
-      <NewsList posts={latest} />
-      <p class="tr-actions"><a class="tr-button" href={page.newsSection.moreHref}>{page.newsSection.moreLabel} <span class="tr-button__arrow">→</span></a></p>
-    </section>
+  <div id="intro" class="tr-container">
+    {page.sections.map((section) => (
+      <section class="tr-section">
+        <h2 class="tr-heading"><span class="tr-heading__ja">{section.ja}</span></h2>
+        <p class="tr-text">{section.text}</p>
+        <p class="tr-actions"><a class="tr-button" href={section.href}>{section.label}</a></p>
+      </section>
+    ))}
 
     <section class="tr-section">
-      <h2 class="tr-heading"><span class="tr-heading__en">{page.teamsSection.en}</span><span class="tr-heading__ja">{page.teamsSection.ja}</span></h2>
-      <div class="tr-grid">
-        {page.teamsSection.teams.map((t) => (
-          <a class="tr-frame" href={t.href}>
-            <Gear class="tr-frame__gear" />
-            <span class="tr-frame__label">{t.en}</span>
-            <h3 class="tr-frame__title">{t.ja}</h3>
-            <p class="tr-frame__text">{t.text}</p>
-          </a>
-        ))}
-      </div>
+      <h2 class="tr-heading"><span class="tr-heading__ja">{page.newsSection.ja}</span></h2>
+      <NewsList posts={latest} />
+      <p class="tr-actions"><a class="tr-button" href={page.newsSection.moreHref}>{page.newsSection.moreLabel}</a></p>
     </section>
   </div>
-
-  <section class="tr-band tr-band--ai">
-    <div class="tr-band__inner">
-      <h2 class="tr-heading"><span class="tr-heading__en">{page.band.en}</span><span class="tr-heading__ja">{page.band.ja}</span></h2>
-      <p>{page.band.text}</p>
-      <p class="tr-actions">
-        {page.band.actions.map((action) => (
-          <a class="tr-button" href={action.href}>{action.label} <span class="tr-button__arrow">→</span></a>
-        ))}
-      </p>
-    </div>
-  </section>
 </BaseLayout>
+
+<script>
+  // ヒーローの写真送り。6秒ごとに次へ。「動きを減らす」設定の端末では送らない。
+  const photos = [...document.querySelectorAll<HTMLImageElement>('.tr-hero__photo')];
+  if (photos.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let current = 0;
+    window.setInterval(() => {
+      photos[current].removeAttribute('data-active');
+      current = (current + 1) % photos.length;
+      photos[current].loading = 'eager';
+      photos[current].setAttribute('data-active', '');
+    }, 6000);
+  }
+</script>

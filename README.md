@@ -3,7 +3,7 @@
 富山大学ロボコンプロジェクト TomiRobo の公式サイトのソースです。
 Astro で静的サイトを作り、Cloudflare Workers（無料プラン）の Static Assets で配信します。
 
-> 現在は制作中です。ABOUT・JOIN・SPONSOR・CONTACT と NEWS の記事は旧 Google Sites から移行済み（2026-11-15）。デザインは `docs/designsystem/` のルール v0.2 を適用済み。
+> 現在は制作中です。ABOUT・JOIN・SPONSOR・CONTACT と NEWS の記事は旧 Google Sites から移行済み（2026-11-15）。デザインは `docs/designsystem/` のルール v0.3 を適用済み。
 
 - ソース: https://github.com/TomiRobo-web/tomirobo （Cloudflare Workers Builds はこのリポジトリにつながっています）
 
@@ -44,6 +44,14 @@ tags: ["大会"]
 - `author` に執筆者（例: `"伊藤優心（電装班）"`）を書くと記事ページに表示されます。
 - `team_year` は何年度のチームの記事か。省略すると日付から年度（4月始まり）を計算します。NEWS 一覧はこの年度ごとにまとまります。
 - `source: esa` の記事は esa から自動で取り込んだ記事です（予定・未実装）。esa 側で直してください。こちらで直しても次の取り込みで上書きされます。
+
+## Qiita の記事の自動掲載
+
+- 公式 Qiita（[@TomiRoboProject](https://qiita.com/TomiRoboProject)）の記事は、ビルドのたびに題・日付・リンクを取り込み、「技術ブログ」タグを付けて NEWS 一覧と HOME の新着に出します。題を押すと Qiita が開きます。
+- 載せたくない記事は `src/qiita.ts` の `EXCLUDE_IDS` に記事の ID を書きます。
+- Qiita に書いただけでは反映されません。次のビルドで載ります。毎朝6時ごろに自動で作り直します（`.github/workflows/daily-rebuild.yml`）。
+  - 使うには、Cloudflare の Worker `tomirobo` → Settings → Builds → Deploy Hooks で `main` 用の URL を作り、GitHub の Actions の Secrets に `CLOUDFLARE_DEPLOY_HOOK` として登録します。URL は秘密の値なので、ほかの場所に書かないでください。
+- Qiita につながらないときは、前回取り込んだ記事が残っていればそれを使います。残っていなければ、Qiita の記事なしで公開します。
 
 ## 旧 Google Sites から移した記事
 

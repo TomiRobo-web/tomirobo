@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { qiitaLoader } from './qiita';
 
 // Pages CMS は、未入力の任意項目を null や空文字で保存することがある。
 // そのままではビルドが失敗するため、検証の前に「未指定」へそろえる
@@ -48,4 +49,15 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { news };
+// 公式 Qiita の記事。一覧に混ぜて出し、題を押すと Qiita が開く（src/qiita.ts）
+const qiita = defineCollection({
+  loader: qiitaLoader(),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    url: z.string().url(),
+    tags: z.array(z.string()).default(['技術ブログ']),
+  }),
+});
+
+export const collections = { news, qiita };
