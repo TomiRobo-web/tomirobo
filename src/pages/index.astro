@@ -15,6 +15,19 @@ const heroPhotos = [
 ---
 <BaseLayout title="HOME" wide flush>
   <section class="tr-hero tr-hero--photo">
+    <script is:inline>
+      // 文字の動き（src/scripts/hero-intro.ts）の準備。完成形が一瞬見えるのを防ぐため、文字より先に実行する
+      (() => {
+        const hero = document.currentScript.parentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        hero.dataset.intro = 'wait';
+        addEventListener('pagereveal', (e) => { window.introAfter = e.viewTransition?.finished; });
+        // 何かの理由で動きが始まらないときも、文字は必ず出す
+        const guard = () => setTimeout(() => { if (hero.dataset.intro === 'wait') delete hero.dataset.intro; }, 2500);
+        if (document.hidden) document.addEventListener('visibilitychange', guard, { once: true });
+        else guard();
+      })();
+    </script>
     {heroPhotos.map((photo, i) => (
       <img
         class="tr-hero__photo"
@@ -57,6 +70,9 @@ const heroPhotos = [
 </BaseLayout>
 
 <script>
+  import { playHeroIntro } from '../scripts/hero-intro';
+  playHeroIntro();
+
   // ヒーローの写真送り。6秒ごとに次へ。「動きを減らす」設定の端末では送らない。
   const photos = [...document.querySelectorAll<HTMLImageElement>('.tr-hero__photo')];
   if (photos.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
