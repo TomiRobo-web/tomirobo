@@ -31,6 +31,12 @@
       "href": "https://www.instagram.com/tomirobo_project/",
       "label": "@tomirobo_project",
       "note": "渉外・広報的なお知らせを主に学生向けに発信しています！"
+    },
+    {
+      "name": "公式 Qiita アカウント",
+      "href": "https://qiita.com/TomiRoboProject",
+      "label": "@TomiRoboProject",
+      "note": "ロボットの設計・回路・制御などに関する技術ブログを発信しています。"
     }
   ],
   "recruitNote": "新規部員も募集中！メールはもちろん、各種SNSのDMでも受け付けています！まずは気軽に連絡してください！",

@@ -8,6 +8,7 @@ const posts = await getPublishedNews();
 ---
 <BaseLayout title="NEWS">
   <PageHeading en="News" ja="活動報告" />
+  <p class="tr-lead">大会の参加記録や工場見学など、日々の活動報告を掲載しています。技術ブログは <a href="https://qiita.com/TomiRoboProject">Qiita（@TomiRoboProject）</a> で公開しています。</p>
   <TagFilter tags={collectTags(posts)} />
   <NewsList posts={posts} groupByYear />
 </BaseLayout>
