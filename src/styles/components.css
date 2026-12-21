@@ -104,6 +104,9 @@ h2.tr-heading:not(.tr-heading--rule) { padding-left: var(--space-3); border-left
 }
 
 /* SiteFooter */
+/* 中身が短いページでも、画面の一番下に付ける（長いページの見た目は変わらない） */
+body { min-height: 100vh; min-height: 100svh; }
+.tr-footer { position: sticky; top: 100vh; }
 .tr-footer { margin-top: var(--space-7); padding-block: var(--space-5); background: var(--ai); color: var(--on-ai); font: 500 14px/24px var(--font-sans); }
 .tr-footer a { color: var(--on-ai); }
 .tr-footer__nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
