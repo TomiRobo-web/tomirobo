@@ -283,11 +283,20 @@ content:
             type: string
             required: true
       - name: lead
-        label: リード文
-        type: string
+        label: リード文（感謝の言葉）
+        type: text
+        required: true
+      - name: thanksParagraphs
+        label: 感謝の本文段落
+        type: text
+        list: true
         required: true
       - name: supportAction
         label: 上部ボタンの文言（同じページの「ご支援について」へ移動）
+        type: string
+        required: true
+      - name: sponsorsHeading
+        label: 協賛企業一覧の見出し
         type: string
         required: true
       - name: sponsors
@@ -299,7 +308,7 @@ content:
             summary: '{name}'
         fields:
           - name: name
-            label: 企業名（正式名称＋「様」）
+            label: 企業名（正式名称＋半角スペース＋「様」）
             type: string
             required: true
           - name: logo
@@ -312,6 +321,23 @@ content:
         label: 掲載順の注記
         type: string
         required: true
+      - name: usageSection
+        label: ご支援の使い道セクション
+        type: object
+        fields:
+          - name: ja
+            label: 見出し
+            type: string
+            required: true
+          - name: intro
+            label: 導入文
+            type: text
+            required: true
+          - name: items
+            label: ロボット製作費の内訳
+            type: string
+            list: true
+            required: true
       - name: supportSection
         label: ご支援についてセクション
         type: object

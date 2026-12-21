@@ -2,24 +2,46 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeading from '../components/PageHeading.astro';
 import page from '../data/pages/sponsor.json';
-// 本文は旧 Google Sites の Sponsor ページから移行（2026-11-15）。掲載順は旧サイトと同じ（五十音順）
+// 協賛企業の掲載順は旧サイトと同じ（五十音順）
 ---
 <BaseLayout title="SPONSOR">
   <PageHeading en="SPONSOR" ja={page.heading.ja} />
   <p class="tr-lead">{page.lead}</p>
+  {page.thanksParagraphs.length > 0 && (
+    <div class="tr-text">
+      {page.thanksParagraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  )}
   <p class="tr-actions"><a class="tr-button" href="#support">{page.supportAction}</a></p>
 
-  <div class="tr-section">
-  <ul class="tr-logos">
-    {page.sponsors.map((s) => (
-      <li>
-        <img src={s.logo} alt={`${s.name.replace(/ 様$/, '')} のロゴ`} loading="lazy" />
-        <p>{s.name}</p>
-      </li>
-    ))}
-  </ul>
-  <p>{page.orderNote}</p>
-  </div>
+  {page.sponsors.length > 0 && (
+    <section class="tr-section">
+      <h2 class="tr-heading"><span class="tr-heading__ja">{page.sponsorsHeading}</span></h2>
+      <ul class="tr-logos">
+        {page.sponsors.map((s) => (
+          <li>
+            <img src={s.logo} alt={`${s.name.replace(/ 様$/, '')} のロゴ`} loading="lazy" />
+            <p>{s.name}</p>
+          </li>
+        ))}
+      </ul>
+      <p>{page.orderNote}</p>
+    </section>
+  )}
+
+  {page.usageSection.items.length > 0 && (
+    <section class="tr-section tr-text">
+      <h2 class="tr-heading"><span class="tr-heading__ja">{page.usageSection.ja}</span></h2>
+      <p>{page.usageSection.intro}</p>
+      <ul>
+        {page.usageSection.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   {/* 仮置きの文（2026-12-22）。寄附の説明はあとで足す・差し替える */}
   <section id="support" class="tr-section tr-text">
