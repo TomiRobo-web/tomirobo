@@ -7,3 +7,6 @@ export const NAV = [
   { href: '/sponsor/', en: 'SPONSOR', ja: '協賛について' },
   { href: '/contact/', en: 'CONTACT', ja: 'お問い合わせ' },
 ] as const;
+
+// フッターだけに出すリンク
+export const FOOTER_ONLY = [{ href: '/alumni/', ja: '旧OBページについて' }] as const;

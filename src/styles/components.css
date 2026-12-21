@@ -104,6 +104,9 @@ h2.tr-heading:not(.tr-heading--rule) { padding-left: var(--space-3); border-left
 }
 
 /* SiteFooter */
+/* 中身が短いページでも、画面の一番下に付ける（長いページの見た目は変わらない） */
+body { min-height: 100vh; min-height: 100svh; }
+.tr-footer { position: sticky; top: 100vh; }
 .tr-footer { margin-top: var(--space-7); padding-block: var(--space-5); background: var(--ai); color: var(--on-ai); font: 500 14px/24px var(--font-sans); }
 .tr-footer a { color: var(--on-ai); }
 .tr-footer__nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
@@ -172,6 +175,11 @@ a.tr-frame:hover .tr-frame__text { color: var(--on-ink); }
 @media (prefers-reduced-motion: reduce) { .tr-hero__photo { transition: none; } }
 .tr-hero--photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--ai-deep); opacity: 0.78; }
 .tr-hero--photo .tr-hero__inner { z-index: 2; }
+/* 開いたときの文字の動き（サイトでは src/scripts/hero-intro.ts）。data-intro は wait → play → text と進み、終わると消える */
+.tr-hero-intro { position: absolute; top: 0; left: 0; z-index: 11; pointer-events: none; }
+.tr-hero__draft { position: absolute; margin: 0; color: color-mix(in srgb, var(--on-ai) 30%, transparent); white-space: nowrap; }
+.tr-hero[data-intro="wait"] .tr-hero__copy, .tr-hero[data-intro="wait"] .tr-lead, .tr-hero[data-intro="wait"] .tr-hero__down, .tr-hero[data-intro="play"] .tr-lead, .tr-hero[data-intro="play"] .tr-hero__down { opacity: 0; }
+.tr-hero[data-intro="text"] .tr-lead, .tr-hero[data-intro="text"] .tr-hero__down { transition: opacity var(--motion-enter) ease; }
 .tr-button--on-ai { border-color: var(--on-ai); background: var(--on-ai); color: var(--ai-deep); }
 .tr-button--on-ai:hover { border-color: var(--on-ai); background: transparent; color: var(--on-ai); }
 .tr-button--ghost-on-ai { border-color: var(--on-ai); background: transparent; color: var(--on-ai); }

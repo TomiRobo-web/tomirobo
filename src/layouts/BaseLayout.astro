@@ -2,7 +2,7 @@
 // 全ページ共通の枠。見た目のルールは docs/designsystem/ を参照
 import '../styles/tokens.css';
 import '../styles/components.css';
-import { NAV } from '../components/nav';
+import { NAV, FOOTER_ONLY } from '../components/nav';
 
 interface Props {
   title: string;
@@ -27,6 +27,7 @@ const DESCRIPTIONS: Record<string, string> = {
   '/join': 'TomiRobo（富山大学ロボコンプロジェクト）のメンバー募集のご案内です。学部、学科、経験は問いません。',
   '/sponsor': 'TomiRobo（富山大学ロボコンプロジェクト）をご支援いただいている企業様のご紹介と、協賛のご案内です。',
   '/contact': 'TomiRobo（富山大学ロボコンプロジェクト）へのお問い合わせ先、公式 SNS、活動場所のご案内です。',
+  '/alumni': '旧サイトの OB/OG 欄の扱いと、活動実績の証明が必要な卒業生の方へのご案内です。',
 };
 function defaultDescription(pathname: string): string {
   const path = decodeURIComponent(pathname).replace(/\/+$/, '') || '/';
@@ -54,6 +55,7 @@ const menu = NAV.filter((item) => item.href !== '/');
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="64x64" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     {!is404 && <link rel="canonical" href={canonicalURL} />}
     <meta property="og:type" content={ogType} />
@@ -134,7 +136,7 @@ const menu = NAV.filter((item) => item.href !== '/');
         <p>TomiRobo（富山大学ロボコンプロジェクト）<br />富山大学 五福キャンパス 工学部 創造工学センター</p>
         <nav aria-label="フッターメニュー">
           <ul class="tr-footer__nav">
-            {NAV.map((item) => <li><a href={item.href}>{item.ja}</a></li>)}
+            {[...NAV, ...FOOTER_ONLY].map((item) => <li><a href={item.href}>{item.ja}</a></li>)}
           </ul>
         </nav>
         <p>© 2010 TomiRobo</p>

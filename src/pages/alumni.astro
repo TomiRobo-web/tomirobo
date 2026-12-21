@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import page from '../data/pages/alumni.json';
+// 旧 Google Sites の OB/OG 欄をやめたことの案内。文は顧問の案をもとにした（2026-12-22）
+---
+<BaseLayout title={page.heading.ja}>
+  <PageHeading ja={page.heading.ja} />
+  <div class="tr-text">
+    {page.paragraphs.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+  </div>
+</BaseLayout>
