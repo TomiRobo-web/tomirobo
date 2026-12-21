@@ -37,7 +37,8 @@
 1. 題＋元気な `lead`（「新入部員大募集中！」）。
 2. 募集の説明（`tr-text`）＋募集ポスター。
 3. Button 1つ（CONTACT へ）。
-4. 班の紹介（ABOUT へ）と活動の様子（NEWS へ）へのリンク。
+4. 活動場所（CONTACT と共通の `AccessSection`：住所・キャンパスマップ・Google マップ）。
+5. 班の紹介（ABOUT へ）と活動の様子（NEWS へ）へのリンク。
 
 ## SPONSOR ／ 協賛について
 
