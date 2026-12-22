@@ -1,4 +1,4 @@
-// NEWS 記事の OGP 画像（src/og/）のテスト。Node の型除去で .ts を直接読む（Astro は使わない）。
+// OGP 画像（NEWS 記事ごと・サイト共通。src/og/）のテスト。Node の型除去で .ts を直接読む（Astro は使わない）。
 // リポジトリの根から `npm test` で動かす（フォントや tokens.json を process.cwd() から読むため）。
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { NEWS_OG_SIZE, newsOgPath } from '../src/og/config.ts';
 import { loadOgAssets } from '../src/og/assets.ts';
 import {
+  DEFAULT_OG_LOGO_WIDTH,
   fitTitle,
   GEAR_ANGLES,
   GEAR_RADII,
@@ -15,10 +16,11 @@ import {
   gearSvg,
   newsOgMeta,
   normalizeTitle,
+  OG_CANVAS,
   titleChunks,
   titleMaxWidth,
 } from '../src/og/layout.ts';
-import { renderNewsOg } from '../src/og/render.ts';
+import { renderDefaultOg, renderNewsOg } from '../src/og/render.ts';
 
 const NEWS_DIR = 'src/content/news';
 
@@ -44,6 +46,14 @@ async function publishedTitles() {
 async function fit(title) {
   const { tokens, measureTitle } = await loadOgAssets();
   return fitTitle(title, measureTitle, titleMaxWidth(tokens), tokens.titleSizes);
+}
+
+/** PNG の署名と IHDR を確かめ、大きさを返す */
+function pngSize(png) {
+  assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  assert.equal(String.fromCharCode(...png.subarray(12, 16)), 'IHDR');
+  const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
+  return { width: view.getUint32(16), height: view.getUint32(20) };
 }
 
 const chars = (s) => [...s].length;
@@ -182,9 +192,24 @@ test('renderNewsOg は 1200×630 の PNG を返す', async () => {
     data: { title: 'レスキューロボットコンテスト2024に出場 ベストロボット賞を受賞しました !', date: new Date('2024-08-20'), team_year: 2024 },
   });
   assert.ok(png instanceof Uint8Array);
-  assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-  const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
-  assert.equal(String.fromCharCode(...png.subarray(12, 16)), 'IHDR');
-  assert.equal(view.getUint32(16), 1200);
-  assert.equal(view.getUint32(20), 630);
+  assert.deepEqual(pngSize(png), NEWS_OG_SIZE);
+});
+
+test('サイト共通の画像のロゴは、中央の正方形に切り抜かれても余白を残して収まる', async () => {
+  const { logoBlack } = await loadOgAssets();
+  // ロゴのきまり: まわりに枠の太さ（高さ 504 のうち 36）の 2 倍以上の余白をとる
+  const clearSpace = (DEFAULT_OG_LOGO_WIDTH / logoBlack.aspectRatio) * (36 / 504) * 2;
+  assert.ok((OG_CANVAS.height - DEFAULT_OG_LOGO_WIDTH) / 2 >= clearSpace);
+});
+
+test('renderDefaultOg は 1200×630 の PNG を返す', async () => {
+  const png = await renderDefaultOg();
+  assert.ok(png instanceof Uint8Array);
+  assert.deepEqual(pngSize(png), { width: 1200, height: 630 });
+});
+
+test('public/images/ogp.png は 1200×630 で、いまの組版から作ったものと同じ', async () => {
+  const saved = await readFile('public/images/ogp.png');
+  assert.deepEqual(pngSize(saved), { width: 1200, height: 630 });
+  assert.ok(saved.equals(await renderDefaultOg()), '組版と画像がずれています。`npm run og:default` で作り直してください');
 });

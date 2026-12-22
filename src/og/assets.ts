@@ -8,11 +8,12 @@ import path from 'node:path';
 import { initWasm } from '@resvg/resvg-wasm';
 import type { SatoriOptions } from 'satori';
 import { createMeasure, readGlyphMetrics } from './metrics.ts';
-import { gearSvg, readOgTokens, TITLE_LETTER_SPACING, type OgAssets } from './layout.ts';
+import { gearSvg, readOgTokens, TITLE_LETTER_SPACING, type OgAssets, type OgLogo } from './layout.ts';
 
 const FONT_DIR = 'src/og/fonts';
 const TOKENS_FILE = 'docs/designsystem/tokens.json';
 const LOGO_FILE = 'docs/designsystem/assets/Logos/tomirobo-yoko-white.svg';
+const LOGO_BLACK_FILE = 'docs/designsystem/assets/Logos/tomirobo-yoko-black.svg';
 
 /**
  * Satori に登録するフォント。題は font-family "Chakra Petch", "M PLUS 1"・太さ 800 で組む。
@@ -64,14 +65,14 @@ export function ensureResvg(): Promise<void> {
   });
 }
 
-/** 横長の白いロゴ。原本は変えず、メモリ上で C2PA のメタデータだけ取り除く（形・色・比率はそのまま） */
-async function loadLogo(): Promise<OgAssets['logo']> {
-  const svg = (await readFile(fromRoot(LOGO_FILE), 'utf8'))
+/** 公式ロゴの SVG。原本は変えず、メモリ上で C2PA のメタデータだけ取り除く（形・色・比率はそのまま） */
+async function loadLogo(file: string): Promise<OgLogo> {
+  const svg = (await readFile(fromRoot(file), 'utf8'))
     .replace(/<metadata>[\s\S]*?<\/metadata>/g, '')
     .replace(/\s+xmlns:c2pa="[^"]*"/g, '');
   const viewBox = svg.match(/viewBox="([^"]+)"/)?.[1].trim().split(/[\s,]+/).map(Number);
   if (!viewBox || viewBox.length !== 4 || !(viewBox[2] > 0 && viewBox[3] > 0)) {
-    throw new Error(`${LOGO_FILE} の viewBox を読めません`);
+    throw new Error(`${file} の viewBox を読めません`);
   }
   return { src: toDataUri(svg), aspectRatio: viewBox[2] / viewBox[3] };
 }
@@ -79,16 +80,18 @@ async function loadLogo(): Promise<OgAssets['logo']> {
 /** 組版と描画に要る素材をまとめて読む（何度呼んでも1回だけ） */
 export function loadOgAssets(): Promise<LoadedOgAssets> {
   return once('assets', async () => {
-    const [buffers, tokensJson, logo] = await Promise.all([
+    const [buffers, tokensJson, logo, logoBlack] = await Promise.all([
       Promise.all(FONTS.map((f) => readFile(fromRoot(path.join(FONT_DIR, f.file))))),
       readFile(fromRoot(TOKENS_FILE), 'utf8'),
-      loadLogo(),
+      loadLogo(LOGO_FILE),
+      loadLogo(LOGO_BLACK_FILE),
     ]);
     const tokens = readOgTokens(JSON.parse(tokensJson));
     const [chakra, mplusTitle] = buffers;
     return {
       tokens,
       logo,
+      logoBlack,
       gear: { src: toDataUri(gearSvg(tokens.colors.ink, tokens.colors.paper)) },
       measureTitle: createMeasure([readGlyphMetrics(chakra), readGlyphMetrics(mplusTitle)], TITLE_LETTER_SPACING),
       fonts: FONTS.map((f, i) => ({ name: f.name, data: buffers[i], weight: f.weight, style: 'normal' as const })),

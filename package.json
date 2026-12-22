@@ -9,6 +9,7 @@
     "build": "node scripts/sync-design.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "og:default": "node scripts/generate-default-ogp.mjs",
     "sync:esa": "node scripts/sync-esa.mjs",
     "test": "node --test scripts/*.test.mjs"
   },
