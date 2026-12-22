@@ -15,6 +15,13 @@
   --ai-light: #b9d3de;
   --on-ink: #ffffff;
   --on-ai: #ffffff;
+  --heading-en-size: 52px;
+  --heading-en-leading: 56px;
+  --heading-en-size-mobile: 38px;
+  --heading-en-leading-mobile: 44px;
+  --heading-en-tracking: 0.04em;
+  --heading-sub-size: 15px;
+  --heading-sub-leading: 24px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;

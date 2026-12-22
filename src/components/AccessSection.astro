@@ -1,0 +1,18 @@
+---
+// 活動場所（住所・キャンパスマップ・Google マップ）。CONTACT と JOIN で共通。
+// データの正本は Pages CMS と紐づく src/data/pages/contact.json。
+import page from '../data/pages/contact.json';
+---
+<section class="tr-section tr-text">
+  <h2 class="tr-heading"><span class="tr-heading__ja">{page.accessSection.ja}</span></h2>
+  <address class="tr-address">
+    {page.addressLines.map((line, i) => (<>{i > 0 && <br />}{line}</>))}
+  </address>
+  <img class="tr-figure" src={page.campusMap.src} alt={page.campusMap.alt} width={page.campusMap.width} height={page.campusMap.height} loading="lazy" />
+  <iframe
+    class="tr-map"
+    title={page.googleMap.title}
+    src={page.googleMap.embedUrl}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>

@@ -5,7 +5,7 @@
 | 部品 | クラス | 使うとき | 使わないとき |
 |---|---|---|---|
 | SiteHeader | `tr-header`・`tr-nav` | 全ページの一番上 | ページ内の目次（ただのリンクの列にする） |
-| SectionHeading | `tr-heading` | ページの題、ページ内の区切り | カードの題（`tr-frame__title` を使う） |
+| SectionHeading | `tr-heading` | ページの題（英語の主見出し＋日本語の副題）、記事の題（日本語単独）、ページ内の区切り | カードの題（`tr-frame__title` を使う） |
 | Button | `tr-button` | 別ページへ進む・申し込むなど、はっきりした行動 | 文中のリンク（ふつうの `a`）、絞り込み（Tag） |
 | Tag | `tr-tag` | NEWS の絞り込み、記事の分類 | 状態の表示、飾り |
 | NewsItem | `tr-news` | 日付つきの記事の一覧（HOME の新着、NEWS） | 日付のない項目の一覧（ふつうの `ul`） |

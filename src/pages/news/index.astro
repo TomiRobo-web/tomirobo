@@ -7,7 +7,7 @@ import { getNewsList, collectTags } from '../../lib';
 const posts = await getNewsList();
 ---
 <BaseLayout title="NEWS">
-  <PageHeading ja="活動報告" />
+  <PageHeading en="NEWS" ja="活動報告" />
   <TagFilter tags={collectTags(posts)} />
   <NewsList posts={posts} groupByYear />
 </BaseLayout>

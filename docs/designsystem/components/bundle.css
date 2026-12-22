@@ -52,6 +52,10 @@ html { scroll-padding-top: calc(var(--header-height, 78px) + var(--space-4)); }
 /* 区切りの見出し（h2）：左に藍の太い線。ロゴの枠と同じ太さ */
 h2.tr-heading:not(.tr-heading--rule) { padding-left: var(--space-3); border-left: var(--border-frame) solid var(--ai); }
 .tr-heading--page .tr-heading__ja { font: 800 32px/44px var(--font-display); font-synthesis-weight: none; }
+/* ページの題（h1）：英語の主見出し＋日本語の副題＋薄い区切り線。記事の題は tr-heading__ja だけで、線は付かない */
+.tr-heading--page:has(> .tr-heading__en) { padding-bottom: var(--space-3); border-bottom: var(--border-bold) solid var(--line); }
+.tr-heading__en { display: block; color: var(--ink); font: 700 var(--heading-en-size)/var(--heading-en-leading) var(--font-display); letter-spacing: var(--heading-en-tracking); font-synthesis-weight: none; overflow-wrap: anywhere; }
+.tr-heading__sub { display: block; margin-top: var(--space-2); color: var(--ink-sub); font: 500 var(--heading-sub-size)/var(--heading-sub-leading) var(--font-sans); overflow-wrap: anywhere; }
 .tr-heading--rule { padding-bottom: var(--space-2); border-bottom: var(--border-bold) solid var(--ai); }
 
 /* NewsItem */
@@ -210,4 +214,5 @@ a.tr-frame:hover .tr-frame__text { color: var(--on-ink); }
 
 @media (max-width: 767px) {
   .tr-heading--page .tr-heading__ja { font-size: 26px; line-height: 36px; }
+  .tr-heading__en { font-size: var(--heading-en-size-mobile); line-height: var(--heading-en-leading-mobile); }
 }

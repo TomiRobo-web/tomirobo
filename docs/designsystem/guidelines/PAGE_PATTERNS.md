@@ -1,6 +1,6 @@
 # ページの骨格（PAGE_PATTERNS）
 
-全ページ共通：SiteHeader → `main`（`tr-container`）→ フッター（`tr-footer`。全ページへのリンク `tr-footer__nav` を置く）。ページの題は SectionHeading（`tr-heading--page`）で日本語の見出しだけ。見出しやカードの上に飾りの英字ラベルは置かない（英字はヘッダーメニューと HOME ヒーローの帯ラベルだけ）。
+全ページ共通：SiteHeader → `main`（`tr-container`）→ フッター（`tr-footer`。全ページへのリンク `tr-footer__nav` を置く）。ページの題は原則 SectionHeading（`tr-heading--page`）で、英語の主見出し＋日本語の副題にする（HOME のヒーローと NEWS の個別記事の題は例外）。`h2` やカードの上に飾りの英字ラベルは置かない。
 
 ## HOME ／ トップ
 
@@ -27,7 +27,7 @@
 
 ## NEWS の記事
 
-1. 日付（`date`）・年度・執筆者 → 題（h1）→ Tag。
+1. 日付（`date`）・年度・執筆者 → 題（`h1`。日本語単独、下線なし）→ Tag。
 2. 本文は Prose。写真は本文の幅いっぱい、細い線の枠。
 3. 末尾に Button（活動報告の一覧を見る）。
 - esa から取り込んだ記事（HTML）も同じ Prose の中に入れる。記事ごとに見た目を変えない。
@@ -37,7 +37,8 @@
 1. 題＋元気な `lead`（「新入部員大募集中！」）。
 2. 募集の説明（`tr-text`）＋募集ポスター。
 3. Button 1つ（CONTACT へ）。
-4. 班の紹介（ABOUT へ）と活動の様子（NEWS へ）へのリンク。
+4. 活動場所（CONTACT と共通の `AccessSection`：住所・キャンパスマップ・Google マップ）。
+5. 班の紹介（ABOUT へ）と活動の様子（NEWS へ）へのリンク。
 
 ## SPONSOR ／ 協賛について
 

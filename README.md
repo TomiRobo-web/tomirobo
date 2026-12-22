@@ -45,6 +45,14 @@ tags: ["大会"]
 - `team_year` は何年度のチームの記事か。省略すると日付から年度（4月始まり）を計算します。NEWS 一覧はこの年度ごとにまとまります。
 - `source: esa` の記事は esa から自動で取り込んだ記事です（予定・未実装）。esa 側で直してください。こちらで直しても次の取り込みで上書きされます。
 
+### SNS で共有したときの画像（OGP）
+
+- NEWS 記事ごとに、題・日付・年度を載せた 1200×630 の PNG をビルドのたびに自動で作ります（`/og/news/<記事の id>.png`）。記事ページの `og:image` はこの画像を指します。手で作る必要はありません。
+- 組版は `src/og/`（`layout.ts` が見た目、`render.ts` が PNG 化、`src/pages/og/news/[...slug].png.ts` が出力）。色と文字の大きさは `docs/designsystem/tokens.json`、ロゴは `docs/designsystem/assets/Logos/tomirobo-yoko-white.svg`、歯車は `src/components/Gear.astro` と同じ形を使います。
+- 題は最大3行。収まらなければ文字を小さくし（32px → 26px → 22px、論理サイズ）、それでも入らない長い題だけ末尾を「…」で省きます。
+- 画像用のフォントは `src/og/fonts/` に置いています（`public/` の外なので公開されません）。取得元・ライセンス（SIL OFL 1.1）・SHA-256 は `src/og/fonts/README.md` にあります。差し替えたときは README も直してください。
+- `npm test`（`scripts/og.test.mjs`）で、折り返し・省略・日付・歯車の形・PNG の大きさを確かめられます。
+
 ## Qiita の記事の自動掲載
 
 - 公式 Qiita（[@TomiRoboProject](https://qiita.com/TomiRoboProject)）の記事は、ビルドのたびに題・日付・リンクを取り込み、「技術ブログ」タグを付けて NEWS 一覧と HOME の新着に出します。題を押すと Qiita が開きます。
