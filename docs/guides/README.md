@@ -17,4 +17,4 @@
 | [../esa-sync.md](../esa-sync.md) | esa → GitHub 自動同期の仕様、トークン設定、緊急削除、トラブルシュート |
 | [../pages-cms.md](../pages-cms.md) | Pages CMS の基本操作、編集対象・非対象、ルール |
 | [../designsystem/README.md](../designsystem/README.md) | 公式サイトのデザインルール正本（色・文字・余白・文章のきまり） |
-| [../../README.md](../../README.md) | リポジトリ構成、ローカル実行、Cloudflare Workers 公開の仕組み |
+| [../../README.md](../../README.md) | リポジトリ構成、ローカル実行、Cloudflare Pages 公開の仕組み |

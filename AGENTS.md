@@ -1,6 +1,6 @@
 # このリポジトリで作業する AI・人へ
 
-TomiRobo 公式サイト（Astro ＋ Cloudflare Workers）のソースです。
+TomiRobo 公式サイト（Astro ＋ Cloudflare Pages）のソースです。
 
 ## 見た目に触る前に必ず読む
 

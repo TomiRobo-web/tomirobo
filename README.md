@@ -1,11 +1,11 @@
 # TomiRobo 公式サイト
 
 富山大学ロボコンプロジェクト TomiRobo の公式サイトのソースです。
-Astro で静的サイトを作り、Cloudflare Workers（無料プラン）の Static Assets で配信します。
+Astro で静的サイトを作り、Cloudflare Pages（無料プラン）で配信します。
 
 > 現在は制作中です。ABOUT・JOIN・SPONSOR・CONTACT と NEWS の記事は旧 Google Sites から移行済み（2026-11-15）。デザインは `docs/designsystem/` のルール v0.3 を適用済み。
 
-- ソース: https://github.com/TomiRobo-web/tomirobo （Cloudflare Workers Builds はこのリポジトリにつながっています）
+- ソース: https://github.com/TomiRobo-web/tomirobo （Cloudflare Pages はこのリポジトリにつながっています）
 
 ## デザインのルール
 
@@ -58,7 +58,7 @@ tags: ["大会"]
 - 公式 Qiita（[@TomiRoboProject](https://qiita.com/TomiRoboProject)）の記事は、ビルドのたびに題・日付・リンクを取り込み、「技術ブログ」タグを付けて NEWS 一覧と HOME の新着に出します。題を押すと Qiita が開きます。
 - 載せたくない記事は `src/qiita.ts` の `EXCLUDE_IDS` に記事の ID を書きます。
 - Qiita に書いただけでは反映されません。次のビルドで載ります。毎朝6時ごろに自動で作り直します（`.github/workflows/daily-rebuild.yml`）。
-  - 使うには、Cloudflare の Worker `tomirobo` → Settings → Builds → Deploy Hooks で `main` 用の URL を作り、GitHub の Actions の Secrets に `CLOUDFLARE_DEPLOY_HOOK` として登録します。URL は秘密の値なので、ほかの場所に書かないでください。
+  - 使うには、Cloudflare Pages のプロジェクト `tomirobo` → Settings → Builds & deployments → Deploy hooks で `main` 用の URL を作り、GitHub の Actions の Secrets に `CLOUDFLARE_DEPLOY_HOOK` として登録します。URL は秘密の値なので、ほかの場所に書かないでください。
 - Qiita につながらないときは、前回取り込んだ記事が残っていればそれを使います。残っていなければ、Qiita の記事なしで公開します。
 
 ## 旧 Google Sites から移した記事
@@ -76,24 +76,23 @@ Node.js 22（`.node-version` 参照。Astro 7.4 は 22.23.4 以上が必要）�
 npm install
 npm run dev        # http://localhost:4321 で確認
 npm run build      # dist/ に静的ファイルを出力（先に docs/designsystem から CSS を作り直す）
-npx wrangler dev   # Cloudflare Workers と同じ仕組みで dist/ を配信して確認
+npm run preview    # ビルドした dist/ を手元で配信して確認
 ```
 
 ## 公開の仕組み
 
-- `wrangler.jsonc` で `dist/` を Cloudflare Workers の Static Assets として配信します。サーバー処理はありません。
+- Cloudflare Pages で `dist/` の静的ファイルを配信します。サーバー処理はありません。
 - 存在しない URL には `404.html` を返します。
 - 正式公開までは全ページに `noindex` を入れています（`src/layouts/BaseLayout.astro`）。公開時に外します。
-- Cloudflare Workers Builds に接続済みです。`main` に push すると自動でビルド・公開されます。
-  - Worker名: `tomirobo`（`wrangler.jsonc` の `name` と必ず一致させる。違うとビルドが失敗する）
-  - 仮公開URL: https://tomirobo.toyamarobocon.workers.dev/
-  - Build command: `npm run build` / Deploy command: `npx wrangler deploy`
+- Cloudflare Pages に接続済みです。`main` に push すると自動でビルド・公開されます。
+  - プロジェクト名: `tomirobo`
+  - 公開URL: https://tomirobo.pages.dev/
+  - Build command: `npm run build` / Build output directory: `dist`
 
 ## プレビュー（公開前の確認）
 
-- `main` 以外のブランチに push すると、Cloudflare がプレビュー用にビルドします（設定 → ビルド → プレビューのベース →「プレビューブランチのビルド」がオン、プレビューコマンド `npx wrangler preview`）。
-- 結果は Cloudflare の Worker `tomirobo` の画面上部で「プロダクション」を「プレビュー」に切り替え、「デプロイ」タブで確認します。
-- プレビューの URL は `*-tomirobo.toyamarobocon.workers.dev` の形になります。
+- `main` 以外のブランチやプルリクエストに push すると、Cloudflare Pages がプレビュー用に自動ビルドします。
+- プレビューの URL は `*.tomirobo.pages.dev` の形になります（PR のチェック欄や Cloudflare ダッシュボードから確認できます）。
 - 内容を確認してから、GitHub のプルリクエストを `main` にマージすると本番に反映されます。
 
 ## 今後の予定（未実装）

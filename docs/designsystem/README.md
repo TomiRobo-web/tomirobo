@@ -1,6 +1,6 @@
 # TomiRobo Design System
 
-富山大学ロボコンプロジェクト **TomiRobo** の公式サイト（https://tomirobo.toyamarobocon.workers.dev/ ）のデザインルールです。人も AI も、サイトの見た目に触る前にここを読みます。
+富山大学ロボコンプロジェクト **TomiRobo** の公式サイト（https://tomirobo.pages.dev/ ）のデザインルールです。人も AI も、サイトの見た目に触る前にここを読みます。
 
 - **正本**：GitHub `TomiRobo-web/tomirobo` の `docs/designsystem/`。ルールを変えるときは必ずそこをプルリクエストで変える。
 - **この画面**（Claude の Design System）は、正本を見やすく並べた見本です。食い違ったら正本が正しい。
