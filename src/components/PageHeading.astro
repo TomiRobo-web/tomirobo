@@ -1,8 +1,18 @@
 ---
 // ページの題（docs/designsystem/components/SectionHeading）
-interface Props { ja: string }
-const { ja } = Astro.props;
+interface Props {
+  ja: string;
+  en?: string;
+}
+const { ja, en } = Astro.props;
 ---
 <h1 class="tr-heading tr-heading--page">
-  <span class="tr-heading__ja">{ja}</span>
+  {en ? (
+    <>
+      <span class="tr-heading__en" lang={en === '404' ? undefined : 'en'}>{en}</span>{' '}
+      <span class="tr-heading__sub">{ja}</span>
+    </>
+  ) : (
+    <span class="tr-heading__ja">{ja}</span>
+  )}
 </h1>

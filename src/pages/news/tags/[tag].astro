@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { tag, allTags, posts } = Astro.props;
 ---
 <BaseLayout title={`NEWS: ${tag}`}>
-  <PageHeading ja={`活動報告：${tag}`} />
+  <PageHeading en="NEWS" ja={`活動報告：${tag}`} />
   <TagFilter tags={allTags} current={tag} />
   <NewsList posts={posts} groupByYear />
 </BaseLayout>
