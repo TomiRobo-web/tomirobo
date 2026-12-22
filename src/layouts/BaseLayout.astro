@@ -3,6 +3,7 @@
 import '../styles/tokens.css';
 import '../styles/components.css';
 import { NAV, FOOTER_ONLY } from '../components/nav';
+import { defaultOgImagePath } from '../og/config';
 
 interface Props {
   title: string;
@@ -18,7 +19,7 @@ interface Props {
   /** ogImage の大きさ（px）。分かるときだけ og:image:width / height を出す */
   ogImageSize?: { width: number; height: number };
 }
-const DEFAULT_OG_IMAGE = '/images/ogp.png';
+const DEFAULT_OG_IMAGE = defaultOgImagePath();
 const { title, description, wide = false, flush = false, ogType = 'website', ogImage = DEFAULT_OG_IMAGE, ogImageSize } = Astro.props;
 const resolvedOgImageSize = ogImageSize ?? (ogImage === DEFAULT_OG_IMAGE ? { width: 1200, height: 630 } : undefined);
 
