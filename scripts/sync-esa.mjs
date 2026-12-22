@@ -12,7 +12,7 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const MAX_PAGES = 100;
 const MAX_REDIRECTS = 5;
 const TIMEOUT_MS = 60_000;
-// Cloudflare Workers Static Assets の上限（1ファイル 25 MiB）を超えないようにする
+// Cloudflare Pages の上限（1ファイル 25 MiB）を超えないようにする
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 
 // esa の添付ファイルのホスト。本文中の画像のうち、ここにあるものだけを取り込む

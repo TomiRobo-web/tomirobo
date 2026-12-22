@@ -6,4 +6,3 @@ dist/
 work/
 private/
 .astro/
-.wrangler/
