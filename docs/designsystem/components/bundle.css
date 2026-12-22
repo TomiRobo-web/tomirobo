@@ -216,3 +216,14 @@ a.tr-frame:hover .tr-frame__text { color: var(--on-ink); }
   .tr-heading--page .tr-heading__ja { font-size: 26px; line-height: 36px; }
   .tr-heading__en { font-size: var(--heading-en-size-mobile); line-height: var(--heading-en-leading-mobile); }
 }
+
+/* 写真付きの班紹介（ABOUT） */
+.tr-teams { display: grid; gap: var(--space-5); margin-top: var(--space-4); }
+.tr-team { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "photo" "text"; gap: var(--space-3); align-items: start; }
+.tr-team__title { grid-area: title; margin: 0; font: 700 18px/28px var(--font-display); }
+.tr-team__image { grid-area: photo; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: var(--border-thin) solid var(--line); border-radius: var(--radius-none); }
+.tr-team__text { grid-area: text; margin: 0; max-width: var(--text-max); }
+
+@media (min-width: 768px) {
+  .tr-team { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-areas: "photo title" "photo text"; grid-template-rows: auto 1fr; row-gap: var(--space-2); column-gap: var(--space-4); }
+}
