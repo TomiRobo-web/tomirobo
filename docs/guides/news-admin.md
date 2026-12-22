@@ -27,7 +27,7 @@ GitHub Actions（`.github/workflows/sync-esa.yml`）が **6 時間ごと** に e
 
 1. GitHub の **Pull requests** から **`esa の公開記事を同期`** を開きます。
 2. **Files changed** タブで、追加・変更・削除される Markdown と画像を確認します。
-3. Checks の **`Workers Builds: tomirobo`** が成功したら、Cloudflare のプレビュー URL（`*-tomirobo.toyamarobocon.workers.dev`）で該当記事を開き、**PC 幅・スマホ幅の両方** で表示を確認します。
+3. Checks の **`Cloudflare Pages`** が成功したら、Cloudflare のプレビュー URL（`*.tomirobo.pages.dev`）で該当記事を開き、**PC 幅・スマホ幅の両方** で表示を確認します。
 4. 次のレビューチェックリストを確認します。
    - [ ] 個人情報（実名・連絡先・学籍番号等）が含まれていない
    - [ ] 写真の掲載許可に問題がない
@@ -37,7 +37,7 @@ GitHub Actions（`.github/workflows/sync-esa.yml`）が **6 時間ごと** に e
    - [ ] 画像が崩れず正しく表示され、外部 URL の取り込み漏れがない
    - [ ] リンク切れ・Markdown 崩れがない
 5. 問題なければ **Merge pull request** で `main` にマージします。
-6. マージ後、Cloudflare Workers Builds が自動でサイトをビルドし、本番に反映します（各記事の OGP 画像 `/og/news/<slug>.png` も自動生成されます）。
+6. マージ後、Cloudflare Pages が自動でサイトをビルドし、本番に反映します（各記事の OGP 画像 `/og/news/<slug>.png` も自動生成されます）。
 
 ### 修正が必要なとき
 
@@ -83,7 +83,7 @@ esa を経由しない短いお知らせや、担当者による直接投稿に�
    - **下書き**（`draft`）：オンにすると非公開のまま保存できます。
    - **本文**：Markdown 形式。画像はエディタからアップロードすると `public/images/news/uploads/` に保存されます。
 7. **Save** で保存します。
-8. 確認用ブランチで作業した場合は、GitHub で PR を作成し、`Workers Builds: tomirobo` のプレビュー URL で表示・OGP メタを確認してから `main` へマージします。
+8. 確認用ブランチで作業した場合は、GitHub で PR を作成し、`Cloudflare Pages` のプレビュー URL で表示・OGP メタを確認してから `main` へマージします。
 
 基本操作の詳細は [../pages-cms.md](../pages-cms.md) を参照してください。
 
@@ -111,7 +111,7 @@ Qiita API に一時的につながらない場合でもビルドは止まらず�
 - [ ] **GitHub Secrets / Variables**（Settings → Secrets and variables → Actions）：
   - Secrets: `ESA_ACCESS_TOKEN`（必須）
   - Variables: `ESA_TEAM`（必須）、`ESA_PUBLIC_CATEGORY`（任意・既定 `公開用`）
-  - Secrets: `CLOUDFLARE_DEPLOY_HOOK`（Cloudflare Worker `tomirobo` の `main` 用 Deploy Hook URL。毎日の Qiita 再ビルドに必須）
+  - Secrets: `CLOUDFLARE_DEPLOY_HOOK`（Cloudflare Pages のプロジェクト `tomirobo` の `main` 用 Deploy Hook URL。毎日の Qiita 再ビルドに必須）
 - [ ] **GitHub Actions 権限**（Settings → Actions → General → Workflow permissions）：**「Allow GitHub Actions to create and approve pull requests」** がオンになっている。
 - [ ] **定期実行の停止確認**：公開リポジトリは 60 日間動きがないと cron 実行が自動停止します。Actions 画面で「esa 同期」「毎日の作り直し」が無効になっていないか確認し、止まっていたら有効に戻します。
 - [ ] **デザイン・ルール確認**：サイト全体の見た目や `noindex` の設定変更は、必ず [../designsystem/guidelines/AI_WORKFLOW.md](../designsystem/guidelines/AI_WORKFLOW.md) に従って責任者の確認を取ってください。
