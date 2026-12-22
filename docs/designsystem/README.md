@@ -68,6 +68,9 @@
 
 ## 変更の記録
 
+- 2026-12-22：ABOUTに3班の作業写真を追加し現在の活動優先の構成へ変更。大会実績をHOME・ABOUT・SPONSORで共通化し、SPONSORに協賛の還元内容とメール相談の導線を追加。
+- 2026-12-22：説明の重複を避けるため、HOMEのヒーローの説明文を直下の「TomiRoboとは」に統合。
+
 - v0.1（2026-11-17）：初版。色のバランス 70/20/10 を仮決め。部品7つ。
 - v0.2（2026-11-17）：責任者がデザイン案 C を基調に選択。HOME のヒーローとフッターを濃い藍の全面に。FrameCard を 6px 枠＋右上の歯車に。見出しを Zen Kaku Gothic New、本文を BIZ UDPGothic に変更。使用禁止フォントを明記。
 - v0.3（2026-12-02）：見出しフォントを Chakra Petch（英数字）＋ M PLUS 1（和文）の混植（display / h1 は 800）、本文フォントを IBM Plex Sans JP（400 / 500 / 700）に変更。SectionHeading・FrameCard の飾り英字ラベル（`tr-heading__en`・`tr-frame__label`）を廃止。メニューの英字とヒーローの帯ラベルは残す。

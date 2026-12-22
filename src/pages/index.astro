@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsList from '../components/NewsList.astro';
 import { getNewsList } from '../lib';
 import page from '../data/pages/home.json';
+import about from '../data/pages/about.json';
 const latest = (await getNewsList()).slice(0, 5);
 // ヒーローの写真（数秒ごとに切り替わる）。position は写真の見せたい位置
 const heroPhotos = [
@@ -46,7 +47,6 @@ const heroPhotos = [
     <div class="tr-hero__inner">
       <div>
         <h1 class="tr-hero__copy">{page.hero.copyLines.map((line, i) => (<>{i > 0 && <br />}{line.split(/([「」])/).map((part) => part === '「' ? <span class="tr-hero__open">「</span> : part === '」' ? <span class="tr-hero__close">」</span> : part)}</>))}</h1>
-        <p class="tr-lead">{page.hero.lead}</p>
       </div>
     </div>
     <a class="tr-hero__down" href="#intro" aria-label="続きを見る"><span class="tr-hero__arrow">↓</span></a>
@@ -57,6 +57,9 @@ const heroPhotos = [
       <section class="tr-section">
         <h2 class="tr-heading"><span class="tr-heading__ja">{section.ja}</span></h2>
         <p class="tr-text">{section.text}</p>
+        {section.showAchievement && (
+          <p class="tr-text">{about.achievementSection.text}</p>
+        )}
         <p class="tr-actions"><a class="tr-button" href={section.href}>{section.label}</a></p>
       </section>
     ))}

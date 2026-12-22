@@ -77,10 +77,6 @@ content:
             type: string
             list: true
             required: true
-          - name: lead
-            label: リード文
-            type: text
-            required: true
       - name: sections
         label: 各ページの紹介（上から順に表示）
         type: object
@@ -105,6 +101,11 @@ content:
             label: リンク先 URL
             type: string
             required: true
+          - name: showAchievement
+            label: 主な大会実績を表示（「TomiRoboとは」のみオン）
+            type: boolean
+            default: false
+            required: false
       - name: newsSection
         label: 新着情報セクション
         type: object
@@ -135,6 +136,22 @@ content:
           - name: ja
             label: 日本語見出し
             type: string
+            required: true
+      - name: lead
+        label: リード文
+        type: text
+        required: true
+      - name: achievementSection
+        label: 主な大会実績セクション（HOME・SPONSORにも表示）
+        type: object
+        fields:
+          - name: ja
+            label: 見出し
+            type: string
+            required: true
+          - name: text
+            label: 本文
+            type: text
             required: true
       - name: history
         label: 沿革セクション
@@ -172,7 +189,7 @@ content:
             list: true
             required: true
           - name: recordsLink
-            label: 大会記録リンク文
+            label: 大会記録リンク文（主な大会実績セクション・SPONSORにも表示）
             type: object
             fields:
               - name: before
@@ -219,6 +236,29 @@ content:
                 label: 説明文
                 type: text
                 required: true
+              - name: photo
+                label: 班の作業写真
+                type: object
+                required: true
+                fields:
+                  - name: src
+                    label: 画像ファイル
+                    type: image
+                    required: true
+                    options:
+                      media: pages_images
+                  - name: alt
+                    label: 代替テキスト（alt）
+                    type: string
+                    required: true
+                  - name: width
+                    label: 幅（px）
+                    type: number
+                    required: true
+                  - name: height
+                    label: 高さ（px）
+                    type: number
+                    required: true
       - name: joinAction
         label: メンバー募集ボタン
         type: object
@@ -292,7 +332,7 @@ content:
         list: true
         required: true
       - name: supportAction
-        label: 上部ボタンの文言（同じページの「ご支援について」へ移動）
+        label: 上部ボタンの文言（同じページの「ご支援・協賛のご相談」へ移動）
         type: string
         required: true
       - name: sponsorsHeading
@@ -338,8 +378,25 @@ content:
             type: string
             list: true
             required: true
+      - name: benefitsSection
+        label: 協賛企業様への還元内容セクション
+        type: object
+        fields:
+          - name: ja
+            label: 見出し
+            type: string
+            required: true
+          - name: intro
+            label: 導入文
+            type: text
+            required: true
+          - name: items
+            label: 還元内容の一覧
+            type: string
+            list: true
+            required: true
       - name: supportSection
-        label: ご支援についてセクション
+        label: ご支援・協賛のご相談セクション（公式メールはCONTACTから自動表示）
         type: object
         fields:
           - name: ja
