@@ -1,4 +1,4 @@
-// NEWS 記事の OGP 画像の組版（FrameCard の形）。Satori に渡す要素の木と、題の折り返しを作る。
+// OGP 画像（NEWS 記事ごと・サイト共通）の組版（FrameCard の形）。Satori に渡す要素の木と、題の折り返しを作る。
 // ファイルや WASM には触らない純粋な関数だけを置く（scripts/og.test.mjs から Node だけで試せるように）。
 // Node の型除去で直接読めるよう、相対 import には拡張子 .ts を付ける。
 
@@ -30,11 +30,19 @@ export interface OgTokens {
   meta: TitleSize;
 }
 
+/** ロゴの画像（data URI）と、元の SVG の縦横比 */
+export interface OgLogo {
+  src: string;
+  aspectRatio: number;
+}
+
 /** 組版に要る素材。src/og/assets.ts が用意する */
 export interface OgAssets {
   tokens: OgTokens;
-  /** 横長の白いロゴ（data URI）と、元の SVG の縦横比 */
-  logo: { src: string; aspectRatio: number };
+  /** 横長の白いロゴ（藍の帯の上に置く） */
+  logo: OgLogo;
+  /** 横長の黒いロゴ（白い紙の上に置く） */
+  logoBlack: OgLogo;
   /** 8 枚歯の歯車（data URI） */
   gear: { src: string };
   /** 題の幅を測る（字間込み・px） */
@@ -276,13 +284,17 @@ export function titleMaxWidth(tokens: OgTokens): number {
   return (OG_CANVAS.width - tokens.frame * 2 - PADDING.left - PADDING.right) * 0.98;
 }
 
-export function buildNewsOgTree(post: NewsOgInput, assets: OgAssets): OgNode {
-  const { tokens, logo, gear, measureTitle } = assets;
+const logoImage = (logo: OgLogo, width: number, height: number): OgNode =>
+  el('img', { width, height }, undefined, { src: logo.src, width, height });
+
+/** すべての OGP 画像に共通の台紙。白い紙・黒い太枠・右上の歯車・下の藍の帯（band を省くと無地） */
+function ogCard(
+  { tokens, gear }: OgAssets,
+  paper: { style: Record<string, string | number>; children: OgNode[] },
+  band?: OgNode,
+): OgNode {
   const { colors, space } = tokens;
-  const title = fitTitle(post.data.title, measureTitle, titleMaxWidth(tokens), tokens.titleSizes);
-  const meta = newsOgMeta(post);
   const gearSize = space['space-6'] * 2;
-  const logoHeight = space['space-4'];
 
   return el(
     'div',
@@ -307,7 +319,7 @@ export function buildNewsOgTree(post: NewsOgInput, assets: OgAssets): OgNode {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          padding: `${PADDING.top}px ${PADDING.right}px ${PADDING.bottom}px ${PADDING.left}px`,
+          ...paper.style,
         },
         [
           el(
@@ -316,54 +328,83 @@ export function buildNewsOgTree(post: NewsOgInput, assets: OgAssets): OgNode {
             undefined,
             { src: gear.src, width: gearSize, height: gearSize },
           ),
-          el(
-            'div',
-            {
-              display: 'flex',
-              gap: space['space-3'],
-              color: colors.inkMuted,
-              fontSize: tokens.meta.fontSize,
-              lineHeight: `${tokens.meta.lineHeight}px`,
-              fontFamily: '"IBM Plex Mono", "M PLUS 1"',
-              fontWeight: 500,
-              marginBottom: space['space-2'],
-              paddingRight: space['space-6'] + space['space-2'],
-            },
-            [el('span', {}, meta.date), el('span', {}, meta.year)],
-          ),
-          el(
-            'div',
-            {
-              display: 'flex',
-              flexDirection: 'column',
-              color: colors.ink,
-              fontFamily: '"Chakra Petch", "M PLUS 1"',
-              fontWeight: 800,
-              fontSize: title.fontSize,
-              lineHeight: `${title.lineHeight}px`,
-              letterSpacing: `${TITLE_LETTER_SPACING}em`,
-            },
-            // Satori は行の最初の文字のフォントで、その行のベースラインを決める。和文で始まる行だけ下にずれないよう、
-            // 各行の頭に Chakra Petch の空白を置いて全行を同じベースライン（ブラウザーと同じ、先頭フォント基準）にそろえ、
-            // 空白の幅だけ左へ戻す
-            title.lines.map((line) =>
-              el('div', { whiteSpace: 'pre', marginLeft: -measureTitle(' ', title.fontSize) }, ` ${line}`),
-            ),
-          ),
+          ...paper.children,
         ],
       ),
       el(
         'div',
         { height: BAND_HEIGHT, background: colors.ai, display: 'flex', alignItems: 'center', justifyContent: 'center' },
-        [
-          el(
-            'img',
-            { width: logoHeight * logo.aspectRatio, height: logoHeight },
-            undefined,
-            { src: logo.src, width: logoHeight * logo.aspectRatio, height: logoHeight },
-          ),
-        ],
+        band ? [band] : [],
       ),
     ],
   );
+}
+
+export function buildNewsOgTree(post: NewsOgInput, assets: OgAssets): OgNode {
+  const { tokens, logo, measureTitle } = assets;
+  const { colors, space } = tokens;
+  const title = fitTitle(post.data.title, measureTitle, titleMaxWidth(tokens), tokens.titleSizes);
+  const meta = newsOgMeta(post);
+  const logoHeight = space['space-4'];
+
+  return ogCard(
+    assets,
+    {
+      style: { padding: `${PADDING.top}px ${PADDING.right}px ${PADDING.bottom}px ${PADDING.left}px` },
+      children: [
+        el(
+          'div',
+          {
+            display: 'flex',
+            gap: space['space-3'],
+            color: colors.inkMuted,
+            fontSize: tokens.meta.fontSize,
+            lineHeight: `${tokens.meta.lineHeight}px`,
+            fontFamily: '"IBM Plex Mono", "M PLUS 1"',
+            fontWeight: 500,
+            marginBottom: space['space-2'],
+            paddingRight: space['space-6'] + space['space-2'],
+          },
+          [el('span', {}, meta.date), el('span', {}, meta.year)],
+        ),
+        el(
+          'div',
+          {
+            display: 'flex',
+            flexDirection: 'column',
+            color: colors.ink,
+            fontFamily: '"Chakra Petch", "M PLUS 1"',
+            fontWeight: 800,
+            fontSize: title.fontSize,
+            lineHeight: `${title.lineHeight}px`,
+            letterSpacing: `${TITLE_LETTER_SPACING}em`,
+          },
+          // Satori は行の最初の文字のフォントで、その行のベースラインを決める。和文で始まる行だけ下にずれないよう、
+          // 各行の頭に Chakra Petch の空白を置いて全行を同じベースライン（ブラウザーと同じ、先頭フォント基準）にそろえ、
+          // 空白の幅だけ左へ戻す
+          title.lines.map((line) =>
+            el('div', { whiteSpace: 'pre', marginLeft: -measureTitle(' ', title.fontSize) }, ` ${line}`),
+          ),
+        ),
+      ],
+    },
+    logoImage(logo, logoHeight * logo.aspectRatio, logoHeight),
+  );
+}
+
+// ─── サイト共通の画像（public/images/ogp.png） ─────────────
+
+/**
+ * ロゴの幅（論理 px）。SNS が中央を正方形（315×315）に切り抜いても、
+ * ロゴのきまり（まわりに枠の太さの 2 倍以上の余白）を守って全部入る幅にする
+ */
+export const DEFAULT_OG_LOGO_WIDTH = 288;
+
+/** 台紙の中央に公式の横長ロゴだけを置く。藍の帯は無地 */
+export function buildDefaultOgTree(assets: OgAssets): OgNode {
+  const { logoBlack } = assets;
+  return ogCard(assets, {
+    style: { alignItems: 'center' },
+    children: [logoImage(logoBlack, DEFAULT_OG_LOGO_WIDTH, DEFAULT_OG_LOGO_WIDTH / logoBlack.aspectRatio)],
+  });
 }

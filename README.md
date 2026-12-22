@@ -49,9 +49,10 @@ tags: ["大会"]
 
 - NEWS 記事ごとに、題・日付・年度を載せた 1200×630 の PNG をビルドのたびに自動で作ります（`/og/news/<記事の id>.png`）。記事ページの `og:image` はこの画像を指します。手で作る必要はありません。
 - 組版は `src/og/`（`layout.ts` が見た目、`render.ts` が PNG 化、`src/pages/og/news/[...slug].png.ts` が出力）。色と文字の大きさは `docs/designsystem/tokens.json`、ロゴは `docs/designsystem/assets/Logos/tomirobo-yoko-white.svg`、歯車は `src/components/Gear.astro` と同じ形を使います。
-- 題は最大3行。収まらなければ文字を小さくし（32px → 26px → 22px、論理サイズ）、それでも入らない長い題だけ末尾を「…」で省きます。
+- 記事以外のページは、サイト共通の `public/images/ogp.png` を使います（記事の画像と同じ台紙の中央に、横長の黒いロゴだけを置いたもの）。見た目は `src/og/layout.ts` の `buildDefaultOgTree`。ビルドでは作り直さないので、組版・ロゴ・トークンを変えたら `npm run og:default` を実行し、PNG も一緒にコミットしてください。
+- 記事の題は最大3行。収まらなければ文字を小さくし（32px → 26px → 22px、論理サイズ）、それでも入らない長い題だけ末尾を「…」で省きます。
 - 画像用のフォントは `src/og/fonts/` に置いています（`public/` の外なので公開されません）。取得元・ライセンス（SIL OFL 1.1）・SHA-256 は `src/og/fonts/README.md` にあります。差し替えたときは README も直してください。
-- `npm test`（`scripts/og.test.mjs`）で、折り返し・省略・日付・歯車の形・PNG の大きさを確かめられます。
+- `npm test`（`scripts/og.test.mjs`）で、折り返し・省略・日付・歯車の形・PNG の大きさと、共通の画像が最新の組版どおりかを確かめられます。
 
 ## Qiita の記事の自動掲載
 

@@ -1,6 +1,6 @@
 # OGP 画像用のフォント
 
-NEWS 記事の OGP 画像（`src/og/`）を作るときだけ使うフォントです。`public/` の外に置いているので、サイトでは配信されません。
+NEWS 記事の OGP 画像（`src/og/`）を作るときだけ使うフォントです。サイト共通の画像（`public/images/ogp.png`）は文字を組まないので使いません。`public/` の外に置いているので、サイトでは配信されません。
 サイトの画面に使うフォントは、これまでどおり Google Fonts から読み込みます（`src/layouts/BaseLayout.astro`）。
 
 どれも SIL Open Font License 1.1 です。ライセンス原文を同じフォルダーに置いています。
