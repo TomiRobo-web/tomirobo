@@ -1,10 +1,11 @@
 // OGP 画像（NEWS 記事ごと・サイト共通。src/og/）のテスト。Node の型除去で .ts を直接読む（Astro は使わない）。
 // リポジトリの根から `npm test` で動かす（フォントや tokens.json を process.cwd() から読むため）。
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { NEWS_OG_SIZE, newsOgPath } from '../src/og/config.ts';
+import { defaultOgImagePath, NEWS_OG_SIZE, newsOgPath } from '../src/og/config.ts';
 import { loadOgAssets } from '../src/og/assets.ts';
 import {
   DEFAULT_OG_LOGO_WIDTH,
@@ -64,6 +65,13 @@ test('newsOgPath は / ごとに区切って符号化する', () => {
   assert.equal(newsOgPath('2026-新入生歓迎会'), `/og/news/2026-${encodeURIComponent('新入生歓迎会')}.png`);
   assert.equal(newsOgPath('legacy/新歓'), `/og/news/legacy/${encodeURIComponent('新歓')}.png`);
   assert.deepEqual(NEWS_OG_SIZE, { width: 1200, height: 630 });
+});
+
+test('defaultOgImagePath は public/images/ogp.png の中身のハッシュを ?v= に付ける', async () => {
+  const path = defaultOgImagePath();
+  assert.match(path, /^\/images\/ogp\.png\?v=[0-9a-f]{8}$/);
+  const hash = createHash('sha256').update(await readFile('public/images/ogp.png')).digest('hex');
+  assert.equal(path, `/images/ogp.png?v=${hash.slice(0, 8)}`);
 });
 
 test('題の大きさの候補は tokens.json の h1 → h1（スマホ） → h2', async () => {
