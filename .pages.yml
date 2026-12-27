@@ -340,7 +340,7 @@ content:
         type: string
         required: true
       - name: sponsors
-        label: 協賛企業一覧（五十音順）
+        label: 協賛企業一覧
         type: object
         list:
           collapsible:
@@ -357,10 +357,6 @@ content:
             required: true
             options:
               media: pages_images
-      - name: orderNote
-        label: 掲載順の注記
-        type: string
-        required: true
       - name: usageSection
         label: ご支援の使い道セクション
         type: object

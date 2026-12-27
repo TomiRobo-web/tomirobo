@@ -4,7 +4,6 @@ import PageHeading from '../components/PageHeading.astro';
 import AchievementSection from '../components/AchievementSection.astro';
 import page from '../data/pages/sponsor.json';
 import contact from '../data/pages/contact.json';
-// 協賛企業の掲載順は旧サイトと同じ（五十音順）
 
 // 公式メールアドレスの正本は CONTACT（src/data/pages/contact.json）
 const email = contact.links.find((link) => link.href.startsWith('mailto:'));
@@ -35,7 +34,6 @@ if (!email) {
           </li>
         ))}
       </ul>
-      <p>{page.orderNote}</p>
     </section>
   )}
 
